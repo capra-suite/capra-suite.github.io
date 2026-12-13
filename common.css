@@ -83,7 +83,7 @@ button{font:inherit;cursor:pointer}
 .shellgoat{display:block;width:225px;height:240px;max-width:100%}
 .foot p{font-size:15px;margin:0 0 6px;max-width:100ch}
 .foot b{font:12px var(--pixel);color:var(--yel)}
-.foot .contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}
+.foot .contact{margin-top:8px}
 .foot .contact a{font-weight:600;color:var(--yel)}
 
 @media(max-width:640px){body{font-size:16px}.foot .fw{grid-template-columns:minmax(0,1fr)}.head .goat{width:78px}}
