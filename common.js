@@ -53,29 +53,9 @@ function gaze(el) {
   return s;
 }
 
-/* ---- the goats of the terminal (assets/goats.json): the shell's in the footer, go-goat's on the games page ---- */
+/* ---- go-goat's goat (assets/goats.json), for the games page ---- */
 let goats = null;
 const loadGoats = () => goats || (goats = fetch(new URL('assets/goats.json', ROOT)).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }));
-/* drawn on device pixels, so that every pixel of the grid keeps its size */
-function drawShellGoat(cv, g) {
-  const dpr = window.devicePixelRatio || 1, box = cv.getBoundingClientRect();
-  if (!box.width) return;
-  cv.width = Math.round(box.width * dpr); cv.height = Math.round(box.height * dpr);
-  const ctx = cv.getContext('2d'), sx = cv.width / g.w, sy = cv.height / g.h;
-  g.rows.forEach((row, y) => {
-    for (let x = 0; x < g.w;) {
-      const k = row[x];
-      let e = x + 1;
-      while (e < g.w && row[e] === k) e++;
-      if (k !== '.') {
-        ctx.fillStyle = g.colors[k];
-        const x0 = Math.round(x * sx), y0 = Math.round(y * sy);
-        ctx.fillRect(x0, y0, Math.round(e * sx) - x0, Math.round((y + 1) * sy) - y0);
-      }
-      x = e;
-    }
-  });
-}
 
 /* ---- transitions between pages ---- */
 const ORDER = ['', 'how/', 'paper/', 'solutions/', 'games/'];  /* as in the navigation */
@@ -107,12 +87,6 @@ addEventListener('pagereveal', ev => {
 document.addEventListener('DOMContentLoaded', () => {
   const head = document.querySelector('.goat.vt-goat');
   if (head) window.CAPRA.title = gaze(head);
-  const cv = document.querySelector('canvas.shellgoat');
-  if (cv) loadGoats().then(g => {
-    drawShellGoat(cv, g.shell);
-    let w = 0;
-    new ResizeObserver(() => { const b = cv.getBoundingClientRect().width * (window.devicePixelRatio || 1); if (b !== w) { w = b; drawShellGoat(cv, g.shell); } }).observe(cv);
-  }, () => { cv.hidden = true; });
 });
 
 window.CAPRA = {ROOT, calm, $, esc, sprite, gaze, loadGoats, COL: ['#c65a4c', '#dcae4a', '#6f97bd', '#8db07a', '#d59bb0'], INK: '#121318'};

@@ -75,18 +75,16 @@ button{font:inherit;cursor:pointer}
 .top{padding-top:8px;padding-bottom:clamp(28px,4vw,48px)}
 .goat.vt-goat{view-transition-name:goat}
 
-/* footer: the back of the cabinet, bulbs on top, the goat of the shell as the terminal draws it */
+/* footer: the back of the cabinet, bulbs on top, a few lines of text */
 .foot{position:relative;margin-top:auto;background:var(--crt);color:var(--text);border-top:14px solid transparent}
 .foot::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;border-style:solid;border-width:0 0 14px;border-image:var(--bulbs) 0 0 14/0 0 14px repeat;animation:chase 1.4s infinite}
-.foot .fw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:end}
-/* 30 terminal cells by 16, each cell twice as tall as wide and 2 x 3 pixels */
-.shellgoat{display:block;width:225px;height:240px;max-width:100%}
+.band.foot{padding-block:clamp(22px,3vw,30px)}  /* over the bands of any page */
 .foot p{font-size:15px;margin:0 0 6px;max-width:100ch}
 .foot b{font:12px var(--pixel);color:var(--yel)}
-.foot .contact{margin-top:8px}
+.foot p:last-child{margin-bottom:0}
 .foot .contact a{font-weight:600;color:var(--yel)}
 
-@media(max-width:640px){body{font-size:16px}.foot .fw{grid-template-columns:minmax(0,1fr)}.head .goat{width:78px}}
+@media(max-width:640px){body{font-size:16px}.head .goat{width:78px}}
 @media(max-width:480px){.nav{gap:0 14px;padding-bottom:6px}.nav .brand{flex-basis:100%;font-size:18px}.nav a{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.nav::after,.foot::before{animation:none}}
 
