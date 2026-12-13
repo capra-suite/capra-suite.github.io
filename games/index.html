@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPRA games</title>
+<meta name="description" content="A packing puzzle, with and without conflicts, and go-goat, the game of the CAPRA shell.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPRA">
+<meta property="og:title" content="CAPRA games">
+<meta property="og:description" content="A packing puzzle, with and without conflicts, and go-goat, the game of the CAPRA shell.">
+<meta property="og:url" content="https://capra-suite.github.io/games/">
+<meta property="og:image" content="https://capra-suite.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CAPRA written with packed items, and the CAPRA goat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='14' height='5' rx='1.5' fill='%23c65a4c' stroke='%232a1f1a'/%3E%3Crect x='1' y='2' width='6' height='6' rx='1.5' fill='%23dcae4a' stroke='%232a1f1a'/%3E%3Crect x='8' y='4' width='7' height='4' rx='1.5' fill='%236f97bd' stroke='%232a1f1a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/press-start-2p-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../common.css">
+<script src="../common.js"></script>
+<style>
+/* PICTURE the puzzle on a riveted board, each conflict a mark printed on its two items; then go-goat in a cabinet:
+   the terminal of the shell as its CRT, the crates in ASCII and the goat of the sprite sheet */
+
+/* puzzle: a board of travertine */
+.puz>.wrap{background:var(--board);color:var(--ink);border:8px solid;border-image:var(--frame) 8 round;box-shadow:var(--plate);padding:clamp(16px,2.6vw,30px)}
+.puz :focus-visible{outline-color:var(--ink)}
+.pzhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:6px}
+.pzhead h2{margin:0;font-size:clamp(15px,2vw,22px);color:var(--ink);text-shadow:none}
+.seg{display:inline-flex;border:3px solid #000;overflow:hidden;background:var(--cream);box-shadow:0 5px 0 #000}
+.seg button{border:0;background:none;padding:0 14px;min-height:46px;font:10px/1.4 var(--pixel);text-transform:uppercase;color:var(--ink)}
+.seg button+button{border-left:3px solid #000}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+.pz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;margin-top:22px;align-items:start}
+.bins{display:flex;gap:14px;align-items:flex-end;min-height:250px;flex-wrap:wrap}
+.bin{position:relative;width:76px;height:calc(10 * var(--u) + 8px);border:2.5px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;background:#fff6;padding:0;color:var(--ink)}
+.bin.dash{border-style:dashed}
+.bin.no{background:repeating-linear-gradient(135deg,#c65a4c30 0 7px,#fff6 7px 14px)}
+.bin.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bin .fill{position:absolute;left:3px;right:3px;bottom:3px;display:flex;flex-direction:column-reverse;gap:2px}
+.bin small{position:absolute;top:calc(100% + 6px);left:0;right:0;text-align:center;font:10px var(--pixel);color:var(--soft)}
+.item{position:relative;border:2px solid var(--ink);border-radius:3px;background:var(--c);height:calc(var(--s) * var(--u) - 2px);font:13px/1.15 var(--pixel);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;width:100%}
+.mks{display:flex;gap:2px}
+.mk{display:inline-grid;place-items:center;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;background:var(--cream);color:var(--ink);font-style:normal}
+.mk svg{display:block;width:9px;height:9px;fill:currentColor}
+.mk.hot{background:var(--ink);color:var(--cream)}
+.msg .mk{vertical-align:-1px;margin:0 1px}
+.item.cf{outline:3px dashed var(--red);outline-offset:2px}
+.tray{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:40px;min-height:calc(7 * var(--u));padding-bottom:6px;border-bottom:4px solid #000}
+.tray .item{width:42px;transition:transform .15s}
+.item.sel{transform:translateY(-10px);box-shadow:0 0 0 3px var(--board),0 0 0 6px var(--ink)}
+.pzside{display:grid;gap:14px;justify-items:start}
+.pzfig{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px}
+.pzfig .goat{width:150px}
+.msg{min-height:5.2em;font-size:16.5px}
+.msg b{font:14px/1.7 var(--pixel);text-transform:uppercase}
+
+/* go-goat: a cabinet, the terminal as its CRT */
+.gg>.wrap{background:var(--bezel);border:4px solid #000;border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:inset 0 3px 0 #ffffff14,8px 8px 0 #0007}
+.term{position:relative;margin-top:22px;border:4px solid #000;border-radius:12px;overflow:hidden;background:#1a1411;box-shadow:0 0 0 3px var(--rim)}
+.term::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000001f 2px 3px)}
+.term:focus-within{border-color:var(--yel)}
+.term canvas{display:block;width:100%;touch-action:manipulation;outline:none;cursor:pointer}
+.term .err{padding:40px 20px;color:#f4ecdd99}
+
+@media(max-width:820px){.pz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bins{gap:8px}.bin{width:58px}.tray .item{width:34px}.pzfig .goat{width:96px}}
+@media(prefers-reduced-motion:reduce){.tray .item{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Pages">
+  <a class="brand" href="../">CAPRA</a>
+  <a href="../how/">How it works</a><a href="../paper/">Paper</a><a href="../solutions/">Solutions</a><a href="./" aria-current="page">Games</a>
+</nav>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div><h1>Games</h1><p>A packing puzzle, in two versions: plain bin packing, and bin packing with conflicts. Then go-goat, the game hidden in the CAPRA shell.</p></div>
+      <span class="goat sprite vt-goat" role="img" aria-label="The CAPRA goat; it looks towards the pointer"></span>
+    </div>
+  </div>
+</header>
+
+<section class="band puz" id="puzzle">
+  <div class="wrap">
+    <div class="pzhead">
+      <h2>Pack these eleven items into four bins</h2>
+      <div class="seg" role="group" aria-label="Version of the puzzle"><button type="button" data-mode="bpp" aria-pressed="true">Bin packing</button><button type="button" data-mode="bppc" aria-pressed="false">With conflicts</button></div>
+    </div>
+    <p id="rule"></p>
+    <div class="pz" style="--u:22px">
+      <div>
+        <div class="bins" id="bins"></div>
+        <div class="tray" id="tray" aria-label="Items still to pack"></div>
+      </div>
+      <div class="pzside">
+        <div class="pzfig">
+          <span class="goat sprite" id="pzGoat" role="img" aria-label="The goat, watching the puzzle"></span>
+        </div>
+        <div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="acts"><button class="btn" type="button" id="ffd">Try first fit decreasing</button><button class="btn ghost" type="button" id="reset">Start again</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gg" id="go-goat">
+  <div class="wrap">
+    <h2>go-goat</h2>
+    <p>The game of the CAPRA shell, where the command go-goat starts it, with the goat of this site: the goat runs, and the crates come faster and faster. Space or the up arrow jumps, the down arrow drops sooner, p pauses; on a touch screen, tap to jump.</p>
+    <div class="term" id="term"><canvas id="gg" tabindex="0" aria-label="go-goat: space or the up arrow jumps, the down arrow drops, p pauses; on a touch screen, tap to jump"></canvas></div>
+    <div class="acts"><button class="btn" type="button" id="ggPlay">Play</button><button class="btn ghost" type="button" id="ggDemo">Watch the goat play</button></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap fw">
+    <canvas class="shellgoat" role="img" aria-label="The goat of the CAPRA shell, as the terminal draws it" width="60" height="48"></canvas>
+    <div>
+      <p><b>CAPRA</b> · Cutting And Packing Rapid Algorithms</p>
+      <p class="contact"><span>Made by <a href="https://fabiociccarelli.github.io/" target="_blank" rel="noopener">Fabio Ciccarelli</a></span><a href="https://github.com/capra-suite" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="go-goat.js"></script>
+<script>
+{
+const {$, esc, COL, calm, sprite} = CAPRA;
+
+/* ---- the puzzle: 40 units in bins of 10, so four bins are a proof.  With conflicts, six pairs may not share
+   a bin; of the 40 ways to fill four bins exactly, they leave one, and first fit decreasing still needs five. */
+const SIZES = [7, 6, 5, 4, 4, 3, 3, 2, 2, 2, 2];
+const CONFLICTS = [[0, 5], [1, 7], [2, 9], [3, 9], [4, 7], [4, 8]];
+/* each conflict is a mark printed on its two items: no item carries two marks that look alike */
+const MARKS = ['diamond', 'circle', 'star', 'plus', 'triangle', 'square'];
+const STAR = Array.from({length: 10}, (_, k) => {
+  const r = k % 2 ? 2.4 : 5.9, t = (k * 36 - 90) * Math.PI / 180;
+  return `${(6 + r * Math.cos(t)).toFixed(2)} ${(6.5 + r * Math.sin(t)).toFixed(2)}`;
+}).join('L');
+const SHAPE = {
+  diamond: '<path d="M6 .4 11.6 6 6 11.6.4 6Z"/>', circle: '<circle cx="6" cy="6" r="5.2"/>', star: `<path d="M${STAR}Z"/>`,
+  plus: '<path d="M4.2 .8h3.6v3.4h3.4v3.6H7.8v3.4H4.2V7.8H.8V4.2h3.4Z"/>', triangle: '<path d="M6 .6l5.6 10H.4Z"/>',
+  square: '<rect x="1.2" y="1.2" width="9.6" height="9.6"/>'
+};
+const pz = sprite($('pzGoat'));
+let mode = 'bpp', place = [], sel = -1, extra = false, busy = false, timer = 0;
+const conflicts = () => mode === 'bppc' ? CONFLICTS : [];
+/* the marks of item i, as indices of CONFLICTS */
+const marksOf = i => conflicts().flatMap(([a, b], k) => a === i || b === i ? [k] : []);
+const linked = (i, j) => conflicts().some(([a, b]) => (a === i && b === j) || (a === j && b === i));
+const load = b => SIZES.reduce((s, x, i) => s + (place[i] === b ? x : 0), 0);
+/* an item of bin b in conflict with item i, or -1 */
+const clash = (i, b) => SIZES.findIndex((x, j) => j !== i && place[j] === b && linked(i, j));
+/* a mark, dark when it belongs to the item picked; `named` for marks inside a sentence */
+const mark = (k, hot, named) => `<i class="mk${hot ? ' hot' : ''}"${named ? ` role="img" aria-label="${MARKS[k]}"` : ''}><svg viewBox="0 0 12 12" aria-hidden="true">${SHAPE[MARKS[k]]}</svg></i>`;
+const label = i => {
+  const m = marksOf(i);
+  return m.length ? `<span class="mks">${m.map(k => mark(k, sel >= 0 && CONFLICTS[k].includes(sel))).join('')}</span><span>${SIZES[i]}</span>` : SIZES[i];
+};
+const describe = i => {
+  const m = marksOf(i);
+  return `Item of size ${SIZES[i]}${m.length ? ', marked ' + m.map(k => MARKS[k]).join(' and ') : ''}`;
+};
+
+const TEXT = {
+  bpp: {
+    rule: 'Click an item, then a bin. Every bin holds 10. With nothing selected, click an item inside a bin to take it out.',
+    start: 'The sizes add up to 40 and a bin holds 10, so at least four bins are needed. Can four be enough?',
+    done: '<b>Four bins.</b><br>The sizes add up to 40 and a bin holds 10, so no packing can use fewer: this one is optimal. CAPRA makes the same kind of argument, with much stronger bounds, on instances of thousands of items.',
+    ffd: '<b>Five bins.</b><br>First fit decreasing takes the items from the largest and puts each in the first bin with room. The last 2 finds no room, and a fifth bin opens. Start again and beat it.'
+  },
+  bppc: {
+    rule: 'Click an item, then a bin. Every bin holds 10, and two items with the same mark may not share a bin. With nothing selected, click an item inside a bin to take it out.',
+    start: 'The sizes add up to 40 and a bin holds 10, so at least four bins are needed. Pick an item: the items that share one of its marks are outlined, and the bins it may not enter are hatched. Can four be enough?',
+    done: '<b>Four bins.</b><br>No two items with the same mark share a bin, and no packing can use fewer than four: this one is optimal. It is also the only one: of the 40 ways to fill four bins exactly, the marks rule out all the others.',
+    ffd: `<b>Five bins.</b><br>First fit decreasing takes the items from the largest and puts each in the first bin with room and no item with the same mark. The 3 marked ${mark(0, false, true)} may not join the 7, so it starts the fourth bin, and in the end the last 2 finds no room: a fifth bin opens. Start again and beat it.`
+  }
+};
+
+function renderPuzzle(note) {
+  const nb = extra ? 5 : 4;
+  let s = '';
+  for (let b = 0; b < nb; b++) {
+    const items = SIZES.map((x, i) => i).filter(i => place[i] === b).sort((p, q) => SIZES[q] - SIZES[p]);
+    const no = sel >= 0 && place[sel] !== b && clash(sel, b) >= 0;
+    s += `<button type="button" class="bin${b === 4 ? ' dash' : ''}${no ? ' no' : ''}" data-b="${b}" aria-label="Bin ${b + 1}, ${load(b)} of 10 used${no ? ', holds an item with a mark of the one picked' : ''}"><span class="fill">${items.map(i => `<span class="item${sel >= 0 && linked(sel, i) ? ' cf' : ''}" role="button" tabindex="0" data-i="${i}" style="--s:${SIZES[i]};--c:${COL[i % 5]}" aria-label="${describe(i)}">${label(i)}</span>`).join('')}</span><small>${load(b)}/10</small></button>`;
+  }
+  $('bins').innerHTML = s;
+  $('tray').innerHTML = SIZES.map((x, i) => place[i] < 0 ? `<button type="button" class="item${i === sel ? ' sel' : ''}${sel >= 0 && linked(sel, i) ? ' cf' : ''}" data-i="${i}" style="--s:${x};--c:${COL[i % 5]}" aria-pressed="${i === sel}" aria-label="${describe(i)}">${label(i)}</button>` : '').join('');
+  const left = place.filter(p => p < 0).length;
+  const done = left === 0 && !extra;
+  $('msg').innerHTML = note || (done ? TEXT[mode].done : left === SIZES.length ? TEXT[mode].start
+    : `${left} item${left > 1 ? 's' : ''} left, ${SIZES.reduce((s, x, i) => s + (place[i] < 0 ? x : 0), 0)} units of space to fill.`);
+  return done;
+}
+function resetPuzzle() { clearTimeout(timer); place = SIZES.map(() => -1); sel = -1; extra = false; busy = false; pz.still(); renderPuzzle(); }
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  $('puzzle').classList.toggle('bppc', m === 'bppc');
+  $('rule').textContent = TEXT[m].rule;
+  resetPuzzle();
+}
+function pick(i) {
+  if (busy) return;
+  if (place[i] >= 0) { if (sel >= 0) return; place[i] = -1; sel = i; }
+  else sel = sel === i ? -1 : i;
+  renderPuzzle();
+}
+function refuse(b, msg) {
+  renderPuzzle(msg);
+  const el = $('bins').querySelector(`[data-b="${b}"]`);
+  el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 400);
+  pz.play('failed');
+}
+document.querySelector('.seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b && b.dataset.mode !== mode) setMode(b.dataset.mode); });
+$('tray').addEventListener('click', ev => { const it = ev.target.closest('.item'); if (it) pick(+it.dataset.i); });
+$('bins').addEventListener('click', ev => {
+  if (busy) return;
+  const it = ev.target.closest('.item'), bin = ev.target.closest('.bin');
+  if (sel < 0 && it) { pick(+it.dataset.i); return; }
+  if (!bin || sel < 0) return;
+  const b = +bin.dataset.b;
+  if (load(b) + SIZES[sel] > 10) { refuse(b, `${load(b)} + ${SIZES[sel]} = ${load(b) + SIZES[sel]}: it does not fit in a bin of 10.`); return; }
+  const j = clash(sel, b);
+  if (j >= 0) {
+    const k = CONFLICTS.findIndex(([p, q]) => (p === sel && q === j) || (p === j && q === sel));
+    refuse(b, `The ${SIZES[sel]} you picked and the ${SIZES[j]} in this bin carry the same mark, ${mark(k, true, true)}: they may not share a bin.`);
+    return;
+  }
+  place[sel] = b; sel = -1;
+  if (renderPuzzle()) pz.play('jumping', 'review');
+});
+$('reset').addEventListener('click', resetPuzzle);
+$('ffd').addEventListener('click', () => {
+  resetPuzzle(); busy = true;
+  const order = SIZES.map((x, i) => i).sort((p, q) => SIZES[q] - SIZES[p] || p - q);
+  let k = 0;
+  const step = () => {
+    if (k === order.length) {
+      busy = false;
+      renderPuzzle(TEXT[mode].ffd);
+      pz.play('failed');
+      return;
+    }
+    const i = order[k++];
+    let b = [0, 1, 2, 3].find(c => load(c) + SIZES[i] <= 10 && clash(i, c) < 0);
+    if (b === undefined) { extra = true; b = 4; }
+    place[i] = b;
+    renderPuzzle('First fit decreasing: placing the ' + SIZES[i] + '…');
+    timer = setTimeout(step, calm ? 0 : 380);
+  };
+  step();
+});
+setMode(location.hash === '#conflicts' ? 'bppc' : 'bpp');
+
+/* ---- go-goat ---- */
+let demo = false;
+/* the goat of the sprite sheet, as in the titles; the terminal's goat if the sheet does not load */
+const sheet = new Image();
+sheet.src = new URL('assets/goat.webp', CAPRA.ROOT).href;
+Promise.all([CAPRA.loadGoats(), sheet.decode().then(() => sheet, () => null)]).then(([goats, img]) => {
+  const game = GoGoat.mount($('gg'), goats, {sheet: img, change: st => { demo = st.demo; $('ggDemo').textContent = st.demo ? 'Stop the demo' : 'Watch the goat play'; }});
+  $('ggPlay').addEventListener('click', () => game.play());
+  $('ggDemo').addEventListener('click', () => { if (demo) game.stop(); else game.demo(); });
+}).catch(err => { $('term').innerHTML = '<p class="err">The goat could not be loaded (' + esc(err.message) + '). Serve the folder over HTTP.</p>'; });
+}
+</script>
+</body>
+</html>

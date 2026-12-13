@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPRA paper, code and data</title>
+<meta name="description" content="The paper on CAPRA, its code and its data.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPRA">
+<meta property="og:title" content="CAPRA paper, code and data">
+<meta property="og:description" content="The paper on CAPRA, its code and its data.">
+<meta property="og:url" content="https://capra-suite.github.io/paper/">
+<meta property="og:image" content="https://capra-suite.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CAPRA written with packed items, and the CAPRA goat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='14' height='5' rx='1.5' fill='%23c65a4c' stroke='%232a1f1a'/%3E%3Crect x='1' y='2' width='6' height='6' rx='1.5' fill='%23dcae4a' stroke='%232a1f1a'/%3E%3Crect x='8' y='4' width='7' height='4' rx='1.5' fill='%236f97bd' stroke='%232a1f1a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/press-start-2p-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../common.css">
+<script src="../common.js"></script>
+<style>
+/* PICTURE three riveted boards: the paper, the code, the data */
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.refs article{background:var(--c);color:var(--ink);border:8px solid;border-image:var(--frame) 8 round;box-shadow:var(--plate);padding:0 20px 16px}
+.refs h2{margin:0 -20px 14px;padding:14px 20px 22px;font-size:15px;text-shadow:2px 2px 0 #000;background:var(--strip)}
+.refs p{font-size:16px}
+.refs p:last-child{margin-bottom:0}
+.refs :focus-visible{outline-color:var(--ink)}
+@media(max-width:900px){.refs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.refs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Pages">
+  <a class="brand" href="../">CAPRA</a>
+  <a href="../how/">How it works</a><a href="./" aria-current="page">Paper</a><a href="../solutions/">Solutions</a><a href="../games/">Games</a>
+</nav>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div><h1>Paper, code and data</h1><p>What has been written about CAPRA, what it is written in, and where its packings are.</p></div>
+      <span class="goat sprite vt-goat" role="img" aria-label="The CAPRA goat; it looks towards the pointer"></span>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap refs">
+    <article style="--c:#e2988c"><h2>Paper</h2><p><i>BPPacker: An Exact Solver for Bin Packing with and without Conflicts.</i> Roberto Baldacci, Fabio Ciccarelli, Stefano Coniglio and Fabio Furini. Working paper, 2026.</p></article>
+    <article style="--c:#e6c46e"><h2>Code</h2><p>CAPRA is written in C++ on SCIP 9.2.3, with CPLEX 22.1.1 for the linear programs. The repository is not public yet.</p></article>
+    <article style="--c:#a3c0db"><h2>Data</h2><p>Every packing on this site, checked item by item against its instance file, is in the <a href="../solutions/">solution browser</a>.</p></article>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap fw">
+    <canvas class="shellgoat" role="img" aria-label="The goat of the CAPRA shell, as the terminal draws it" width="60" height="48"></canvas>
+    <div>
+      <p><b>CAPRA</b> · Cutting And Packing Rapid Algorithms</p>
+      <p class="contact"><span>Made by <a href="https://fabiociccarelli.github.io/" target="_blank" rel="noopener">Fabio Ciccarelli</a></span><a href="https://github.com/capra-suite" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How CAPRA works</title>
+<meta name="description" content="The components of CAPRA in the order a solve meets them.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPRA">
+<meta property="og:title" content="How CAPRA works">
+<meta property="og:description" content="The components of CAPRA in the order a solve meets them.">
+<meta property="og:url" content="https://capra-suite.github.io/how/">
+<meta property="og:image" content="https://capra-suite.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CAPRA written with packed items, and the CAPRA goat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='14' height='5' rx='1.5' fill='%23c65a4c' stroke='%232a1f1a'/%3E%3Crect x='1' y='2' width='6' height='6' rx='1.5' fill='%23dcae4a' stroke='%232a1f1a'/%3E%3Crect x='8' y='4' width='7' height='4' rx='1.5' fill='%236f97bd' stroke='%232a1f1a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/press-start-2p-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../common.css">
+<script src="../common.js"></script>
+<style>
+/* PICTURE a cabinet with the trail on its screen, one flag per component, the goat walking to the one picked; the
+   components below it as the stages of a level select */
+.trail>.wrap{background:var(--bezel);border:4px solid #000;border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:inset 0 3px 0 #ffffff14,8px 8px 0 #0007}
+.tr{position:relative;height:clamp(260px,32vw,360px);background:var(--scarf);border-radius:4px;box-shadow:0 0 0 4px #000,0 0 0 7px var(--rim)}
+.tr svg{position:absolute;inset:0;width:100%;height:100%}
+.tr svg text{font:600 14px var(--ui);fill:var(--cream)}
+.tr .goat{position:absolute;width:92px;left:0;top:0;transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.steps button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;cursor:pointer;padding:12px 14px;background:var(--crt);border:3px solid #000;box-shadow:0 0 0 2px var(--rim);color:var(--text)}
+.steps button:hover{box-shadow:0 0 0 2px var(--yel)}
+.steps button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.steps button[aria-pressed=true]{background:var(--yel);color:var(--ink);box-shadow:0 0 0 2px #000,0 5px 0 2px #000}
+.steps b{display:block;margin-bottom:6px;font:11px/1.6 var(--pixel);text-transform:uppercase;color:var(--yel)}
+.steps button[aria-pressed=true] b{color:var(--ink)}
+.steps span{font-size:15px;line-height:1.45;display:block}
+@media(prefers-reduced-motion:reduce){.tr .goat{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Pages">
+  <a class="brand" href="../">CAPRA</a>
+  <a href="./" aria-current="page">How it works</a><a href="../paper/">Paper</a><a href="../solutions/">Solutions</a><a href="../games/">Games</a>
+</nav>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div><h1>How it works</h1><p>The components of CAPRA in the order a solve meets them. Pick one to send the goat there.</p></div>
+      <span class="goat sprite vt-goat" role="img" aria-label="The CAPRA goat; it looks towards the pointer"></span>
+    </div>
+  </div>
+</header>
+
+<section class="band trail" id="how">
+  <div class="wrap">
+    <h2>What happens to an instance</h2>
+    <div class="tr" id="tr"><svg id="trs" aria-hidden="true"></svg><span class="goat sprite" id="trGoat" aria-hidden="true"></span></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap fw">
+    <canvas class="shellgoat" role="img" aria-label="The goat of the CAPRA shell, as the terminal draws it" width="60" height="48"></canvas>
+    <div>
+      <p><b>CAPRA</b> · Cutting And Packing Rapid Algorithms</p>
+      <p class="contact"><span>Made by <a href="https://fabiociccarelli.github.io/" target="_blank" rel="noopener">Fabio Ciccarelli</a></span><a href="https://github.com/capra-suite" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const {$, esc, COL, INK, calm, sprite} = CAPRA;
+const STEPS = [
+  ['Reductions', 'Martello and Toth reductions, and a cutoff reduction against a target number of bins, shrink the instance before any LP.'],
+  ['Bounds', 'L2 and, with conflicts, clique bounds; then the Farley bound of the LP, certified on an integer grid.'],
+  ['Column generation', 'Label-setting pricing with dominance and fathoming; dual inequalities and an aggregated master at the root, dual ascent with conflicts.'],
+  ['Perfect-packing search', 'Looks for a packing with every bin full, when the target leaves no room to spare: it fixes first the bins that the remaining items force and propagates each choice.'],
+  ['Price-and-dive', 'Rounds the LP solution and dives, pricing at every node of the dive.'],
+  ['Column enumeration', 'Lists every pattern within the gap and solves the integer program over the pool, in turn with the perfect-packing search.'],
+  ['Branching', 'Ryan and Foster on pairs of items: the pricing problem stays a knapsack problem, with conflicts and merged items.']
+];
+$('steps').innerHTML = STEPS.map(([t, d], i) => `<li><button type="button" data-k="${i}" aria-pressed="${i === 0}"><b>${i + 1}. ${esc(t)}</b><span>${esc(d)}</span></button></li>`).join('');
+const trg = sprite($('trGoat'));
+let station = 0, pts = [];
+function drawTrail() {
+  const s = $('trs'), W = s.clientWidth, H = s.clientHeight, n = STEPS.length;
+  const mx = Math.max(40, W * .05), top = 60, bot = 26;
+  pts = STEPS.map((_, i) => [mx + i * (W - 2 * mx) / (n - 1), H - bot - Math.pow(i / (n - 1), .85) * (H - top - bot) + (i % 2 ? 10 : -4)]);
+  const far = `M0 ${H} L0 ${H * .55} L${W * .18} ${H * .3} L${W * .34} ${H * .52} L${W * .55} ${H * .18} L${W * .72} ${H * .4} L${W * .88} ${H * .08} L${W} ${H * .3} L${W} ${H} Z`;
+  const near = `M0 ${H} L0 ${H * .8} L${W * .25} ${H * .62} L${W * .5} ${H * .7} L${W * .78} ${H * .45} L${W} ${H * .55} L${W} ${H} Z`;
+  let d = `M${pts[0][0] - mx} ${pts[0][1] + 6}`;
+  pts.forEach(([x, y], i) => { d += i ? ` C ${pts[i - 1][0] + (x - pts[i - 1][0]) / 2} ${pts[i - 1][1]}, ${pts[i - 1][0] + (x - pts[i - 1][0]) / 2} ${y}, ${x} ${y}` : ` L${x} ${y}`; });
+  let out = `<path d="${far}" fill="#55774a"/><path d="${near}" fill="#3d5a32"/><path d="${d}" fill="none" stroke="#f4ecdd" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  pts.forEach(([x, y], i) => {
+    out += `<line x1="${x}" x2="${x}" y1="${y}" y2="${y - 38}" stroke="${INK}" stroke-width="2.5"/><path d="M${x} ${y - 38} l22 7 l-22 7 z" fill="${COL[i % 5]}" stroke="${INK}" stroke-width="2"/>`;
+    if (W >= 640) out += `<text x="${x}" y="${y + 22}" text-anchor="middle">${esc(STEPS[i][0])}</text>`;
+    else out += `<text x="${x + 4}" y="${y - 44}" text-anchor="middle">${i + 1}</text>`;
+  });
+  s.innerHTML = out;
+  moveGoat(station, true);
+}
+/* the goat runs to the flag picked and stands still there */
+function moveGoat(k, jump) {
+  const el = $('trGoat'), w = el.offsetWidth, h = el.offsetHeight, [x, y] = pts[k];
+  const from = parseFloat(el.style.left) || 0, to = x - w * .62;
+  if (!jump && !calm && Math.abs(to - from) > 4) {
+    trg.loop(to > from ? 'running-right' : 'running-left');
+    clearTimeout(moveGoat.t); moveGoat.t = setTimeout(() => trg.still(), 900);
+  }
+  el.style.left = to + 'px'; el.style.top = (y - h * .93) + 'px';
+}
+$('steps').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  station = +b.dataset.k;
+  $('steps').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  moveGoat(station);
+});
+new ResizeObserver(drawTrail).observe($('tr'));
+}
+</script>
+</body>
+</html>

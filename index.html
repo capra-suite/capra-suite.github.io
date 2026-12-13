@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPRA</title>
+<meta name="description" content="CAPRA, a suite of exact algorithms for variants of the bin packing problem. This site presents the first two: bin packing and bin packing with conflicts.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPRA">
+<meta property="og:title" content="CAPRA · Cutting And Packing Rapid Algorithms">
+<meta property="og:description" content="CAPRA, a suite of exact algorithms for variants of the bin packing problem. This site presents the first two: bin packing and bin packing with conflicts.">
+<meta property="og:url" content="https://capra-suite.github.io/">
+<meta property="og:image" content="https://capra-suite.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CAPRA written with packed items, and the CAPRA goat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='14' height='5' rx='1.5' fill='%23c65a4c' stroke='%232a1f1a'/%3E%3Crect x='1' y='2' width='6' height='6' rx='1.5' fill='%23dcae4a' stroke='%232a1f1a'/%3E%3Crect x='8' y='4' width='7' height='4' rx='1.5' fill='%236f97bd' stroke='%232a1f1a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/press-start-2p-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+/* PICTURE the wordmark built of bins' items with the goat beside it, on the pavement; the counts on CRT screens; the
+   variants on riveted boards; a mosaic of 9,405 real packings on a CRT */
+
+/* hero */
+.hero{padding-top:clamp(16px,3vw,40px)}
+.scene{display:flex;align-items:flex-end;gap:clamp(8px,2vw,28px);padding-bottom:14px;background:var(--ground) left bottom/32px 14px repeat-x;position:relative}
+.scene svg{flex:1;max-width:680px;height:auto;overflow:visible}
+.brick{transform-box:fill-box;animation:drop .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d)}
+@keyframes drop{from{transform:translateY(-520px);opacity:0}to{transform:none;opacity:1}}
+.hero .goat{width:clamp(110px,17vw,200px);margin-bottom:-4px}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;margin-top:28px;align-items:start}
+.lead p{font-size:clamp(19px,2vw,22px);font-weight:500;line-height:1.45}
+.lead .acts+.acts{margin-top:16px}
+/* the counts: CRT screens in a bezel, the colour of the variant on top */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.stat{background:var(--crt);border:3px solid #000;border-top:6px solid var(--c);box-shadow:0 0 0 4px var(--bezel),6px 6px 0 4px #0007;padding:14px 16px 12px}
+.stat b{display:block;font:clamp(18px,2.3vw,28px)/1.3 var(--pixel);color:var(--c);white-space:nowrap;text-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}
+.stat span{font:600 13px/1.3 var(--ui);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.soon{position:relative;overflow:hidden}
+.soon .ph{filter:blur(6px);opacity:.75;user-select:none;pointer-events:none}
+.soon em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;text-align:center;padding:8px}
+.soon em span{background:var(--yel);border:3px solid #000;box-shadow:0 4px 0 #000;padding:6px 10px;font:10px/1.6 var(--pixel);text-transform:uppercase;color:var(--ink)}
+.lead .note{font-size:15px;color:var(--muted);grid-column:1/-1;margin:2px 0 0}
+
+/* problems: riveted boards in the colour of the variant, the title on olive over hazard stripes */
+.probs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+.prob{background:var(--c);color:var(--ink);border:8px solid;border-image:var(--frame) 8 round;box-shadow:var(--plate);padding:0 16px 14px;display:flex;flex-direction:column;gap:10px}
+.prob h3{margin:0 -16px 4px;padding:12px 16px 20px;font-size:13px;color:var(--yel);text-shadow:2px 2px 0 #000;background:var(--strip)}
+.prob svg{width:100%;height:120px;display:block}
+.prob p{font-size:15.5px;line-height:1.5;margin:0}
+.prob .mono{font-size:14px;margin-top:auto;border-top:1.5px solid var(--ink);padding-top:8px}
+
+/* mosaic: a CRT in a bezel */
+.mz{position:relative;margin:44px 16px 10px;box-shadow:0 0 0 6px #000,0 0 0 15px var(--bezel),0 0 0 18px #000,10px 10px 0 18px #0006}
+.mz canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
+.mz .hov{position:absolute;inset:0;pointer-events:none}
+.tip{position:absolute;z-index:2;pointer-events:none;background:var(--cream);color:var(--ink);border:3px solid #000;padding:10px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;width:300px;font-size:14px;line-height:1.4;box-shadow:5px 5px 0 #000}
+.tip b{font:700 15px/1.3 var(--ui);display:block;overflow-wrap:anywhere}
+.loading{color:#f4ecdd99;font-size:15px;padding:40px 0}
+
+@media(max-width:980px){.probs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.probs{grid-template-columns:minmax(0,1fr)}.tip{width:250px;grid-template-columns:72px minmax(0,1fr)}}
+@media(max-width:480px){.lead .acts{gap:10px}.lead .btn{padding:0 10px;font-size:13px;letter-spacing:.02em}}
+@media(prefers-reduced-motion:reduce){.brick{animation:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Pages">
+  <a class="brand" href="./" aria-current="page">CAPRA</a>
+  <a href="how/">How it works</a><a href="paper/">Paper</a><a href="solutions/">Solutions</a><a href="games/">Games</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1 class="scene" aria-label="CAPRA">
+      <svg id="word" viewBox="0 0 612 104" role="img" aria-label="CAPRA, written with packed items"></svg>
+      <span class="goat sprite vt-goat" role="img" aria-label="The CAPRA goat; it looks towards the pointer"></span>
+    </h1>
+    <div class="lead">
+      <div>
+        <p>CAPRA (Cutting And Packing Rapid Algorithms) is a suite of exact algorithms for variants of the bin packing problem. This site presents the first two: the bin packing problem and the bin packing problem with conflicts.</p>
+        <div class="acts"><a class="btn" href="how/">How it works</a><a class="btn" href="paper/">Paper and code</a></div>
+        <div class="acts"><a class="btn" href="solutions/">Browse the solutions</a><a class="btn" href="games/">Try the games</a></div>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat" style="--c:var(--red)"><b>6,342</b><span>of 6,345 · bin packing</span></div>
+        <div class="stat" style="--c:var(--yellow)"><b>2,992</b><span>of 3,060 · with conflicts</span></div>
+        <div class="stat soon" style="--c:var(--blue)"><div class="ph" aria-hidden="true"><b>0,000</b><span>of 0,000 · ········</span></div><em><span>Coming soon</span></em></div>
+        <div class="stat soon" style="--c:var(--green)"><div class="ph" aria-hidden="true"><b>0,000</b><span>of 0,000 · ········</span></div><em><span>Coming soon</span></em></div>
+        <p class="note">Benchmark instances solved to proven optimality, one thread per run, with a limit of 3600 s per instance on bin packing and 2400 s with conflicts. More variants will be released soon.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="problems">
+  <div class="wrap">
+    <h2>Variants of bin packing</h2>
+    <p>Conflicts change which items may share a bin. In CAPRA both problems rest on the same set-covering formulation: the master problem is the same, and the conflicts enter through the pricing problem. More variants will follow.</p>
+    <div class="probs">
+      <article class="prob" style="--c:#e2988c"><h3>Bin packing</h3><svg viewBox="0 0 200 120" aria-hidden="true" id="d-bpp"></svg><p>Pack items of given weights into the fewest bins of capacity C.</p><span class="mono">6,342 of 6,345 solved to optimality</span></article>
+      <article class="prob" style="--c:#e6c46e"><h3>With conflicts</h3><svg viewBox="0 0 200 120" aria-hidden="true" id="d-bppc"></svg><p>Some pairs of items conflict and may not share a bin.</p><span class="mono">2,992 of 3,060 solved to optimality</span></article>
+      <article class="prob soon" style="--c:#a3c0db"><div class="ph" aria-hidden="true"><h3>········</h3><svg viewBox="0 0 200 120" id="d-soon1"></svg><p>···· ···· ·· ····· ···· ····· ······· ··· ···.</p></div><em><span>Coming soon</span></em></article>
+      <article class="prob soon" style="--c:#adc79c"><div class="ph" aria-hidden="true"><h3>········</h3><svg viewBox="0 0 200 120" id="d-soon2"></svg><p>···· ···· ·· ····· ···· ····· ······· ··· ···.</p></div><em><span>Coming soon</span></em></article>
+    </div>
+  </div>
+</section>
+
+<section class="band mos" id="packings">
+  <div class="wrap">
+    <h2>9,405 packings, one tile each</h2>
+    <p>Every tile is a benchmark instance, 6,345 of bin packing and 3,060 with conflicts: the first six bins of the packing CAPRA found, tinted so that together they draw the goat. Point at a tile to read its instance, click it to open the whole packing.</p>
+    <div class="acts"><a class="btn" href="solutions/">Open the solution browser</a></div>
+    <div class="mz" id="mz"><p class="loading" id="mzload">Loading the packings…</p><canvas id="mc" hidden></canvas><canvas class="hov" id="mh" hidden></canvas><div class="tip" id="mtip" hidden><canvas id="mtc" width="96" height="96"></canvas><div id="mtt"></div></div></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap fw">
+    <canvas class="shellgoat" role="img" aria-label="The goat of the CAPRA shell, as the terminal draws it" width="60" height="48"></canvas>
+    <div>
+      <p><b>CAPRA</b> · Cutting And Packing Rapid Algorithms</p>
+      <p class="contact"><span>Made by <a href="https://fabiociccarelli.github.io/" target="_blank" rel="noopener">Fabio Ciccarelli</a></span><a href="https://github.com/capra-suite" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const {$, esc, COL, INK} = CAPRA;
+
+/* ---- the wordmark, built of items ---- */
+const L = {
+  C: [[0, 0, 4], [1, 0, 0], [2, 0, 0], [3, 0, 0], [4, 0, 4]],
+  A: [[0, 0, 4], [1, 0, 0], [1, 4, 4], [2, 0, 4], [3, 0, 0], [3, 4, 4], [4, 0, 0], [4, 4, 4]],
+  P: [[0, 0, 4], [1, 0, 0], [1, 4, 4], [2, 0, 4], [3, 0, 0], [4, 0, 0]],
+  R: [[0, 0, 4], [1, 0, 0], [1, 4, 4], [2, 0, 4], [3, 0, 0], [3, 3, 3], [4, 0, 0], [4, 4, 4]]
+};
+{
+  const u = 20, gap = 28;
+  let s = '';
+  [...'CAPRA'].forEach((ch, li) => {
+    L[ch].forEach(([r, a, b], bi) => {
+      const x = li * (5 * u + gap) + a * u + 2, y = r * u + 2, w = (b - a + 1) * u - 4;
+      s += `<rect class="brick" style="--d:${(4 - r) * 130 + li * 45}ms" x="${x}" y="${y}" width="${w}" height="${u - 4}" rx="4" fill="${COL[(li * 2 + bi) % 5]}" stroke="${INK}" stroke-width="2"/>`;
+    });
+  });
+  $('word').innerHTML = s;
+}
+
+/* ---- the four problems, drawn ---- */
+{
+  const jar = (x, h = 92) => `<path d="M${x} 14v${h}h40v-${h}" fill="#fff8" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const blk = (x, y, h, c, t = '') => `<rect x="${x + 4}" y="${y}" width="32" height="${h - 2}" rx="4" fill="${c}" stroke="${INK}" stroke-width="2"/>` + (t ? `<text x="${x + 20}" y="${y + h / 2 + 4}" text-anchor="middle" font-family="Chakra Petch" font-size="11" fill="${INK}">${t}</text>` : '');
+  let s = '';
+  [[[46, COL[0]], [28, COL[2]], [18, COL[1]]], [[55, COL[3]], [36, COL[4]]], [[40, COL[1]], [30, COL[0]], [20, COL[2]]], [[60, COL[2]], [30, COL[3]]]].forEach((b, i) => {
+    const x = 8 + i * 47; s += jar(x); let y = 106;
+    b.forEach(([h, c]) => { y -= h; s += blk(x, y, h, c); });
+  });
+  $('d-bpp').innerHTML = s;
+  s = jar(14) + jar(80) + jar(146);
+  s += blk(14, 60, 46, COL[0], 'a') + blk(14, 26, 34, COL[2], 'c') + blk(80, 52, 54, COL[1], 'b') + blk(80, 22, 30, COL[3], 'd') + blk(146, 64, 42, COL[4], 'e');
+  s += `<path d="M50 84 L84 80" stroke="${COL[0]}" stroke-width="3" stroke-dasharray="4 3"/><circle cx="67" cy="82" r="7" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M64 79l6 6m0-6l-6 6" stroke="${INK}" stroke-width="2"/>`;
+  $('d-bppc').innerHTML = s;
+  for (const k of [1, 2]) {
+    s = '';
+    for (let i = 0; i < 4; i++) { const x = 8 + i * 47; s += jar(x); let y = 106; for (const h of [40 - 6 * i * k % 18, 26 + 4 * i, 18]) { y -= h; s += blk(x, y, h, COL[(i + k + h) % 5]); } }
+    $('d-soon' + k).innerHTML = s;
+  }
+}
+
+/* ---- the mosaic ---- */
+let M = null;
+const mc = $('mc'), mh = $('mh'), tip = $('mtip');
+const hex = (s, k) => [parseInt(s.substr(k * 6, 2), 16), parseInt(s.substr(k * 6 + 2, 2), 16), parseInt(s.substr(k * 6 + 4, 2), 16)];
+const rgb = (c, f) => `rgb(${c.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',')})`;
+function drawMosaic() {
+  if (!M) return;
+  const W = $('mz').clientWidth, t = W / M.cols, H = Math.ceil(t * M.rows), dpr = window.devicePixelRatio || 1;
+  for (const c of [mc, mh]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.style.height = H + 'px'; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }
+  const ctx = mc.getContext('2d');
+  ctx.fillStyle = '#231b16'; ctx.fillRect(0, 0, W, H);
+  M.tiles.forEach((tl, k) => {
+    const c = hex(M.colors, k), x = (k % M.cols) * t, y = Math.floor(k / M.cols) * t;
+    ctx.fillStyle = rgb(c, .55); ctx.fillRect(x, y, t + .5, t + .5);
+    const bins = tl[4].split('.'), bw = t / 6, ih = t - 1;
+    bins.forEach((b, j) => {
+      let yy = y + t - .5;
+      [...b].forEach((q, m) => {
+        const h = parseInt(q, 16) / 15 * ih;
+        ctx.fillStyle = rgb(c, m % 2 ? .88 : 1.08);
+        ctx.fillRect(x + j * bw + bw * .12, yy - h, bw * .76, Math.max(.6, h - .25));
+        yy -= h;
+      });
+    });
+  });
+  M.t = t;
+}
+function tileAt(ev) {
+  const r = mc.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  const k = Math.floor(y / M.t) * M.cols + Math.floor(x / M.t);
+  return x >= 0 && y >= 0 && k >= 0 && k < M.tiles.length ? {k, x, y} : null;
+}
+function showTip(h) {
+  const hc = mh.getContext('2d');
+  hc.clearRect(0, 0, mh.width, mh.height);
+  if (!h) { tip.hidden = true; return; }
+  const tl = M.tiles[h.k], t = M.t;
+  hc.strokeStyle = '#f4ecdd'; hc.lineWidth = 2;
+  hc.strokeRect((h.k % M.cols) * t - 1, Math.floor(h.k / M.cols) * t - 1, t + 2, t + 2);
+  const tc = $('mtc').getContext('2d'), S = 96;
+  tc.fillStyle = '#efe6d6'; tc.fillRect(0, 0, S, S);
+  tl[4].split('.').forEach((b, j) => {
+    const x = 4 + j * 15; let yy = S - 4;
+    tc.strokeStyle = INK; tc.lineWidth = 1.5; tc.strokeRect(x + .5, 6.5, 12, S - 11);
+    [...b].forEach((q, m) => { const hh = parseInt(q, 16) / 15 * (S - 12); tc.fillStyle = COL[(m + j) % 5]; tc.fillRect(x + 2, yy - hh + 1, 9, hh - 1); yy -= hh; });
+  });
+  $('mtt').innerHTML = `<b>${esc(tl[1])}</b>${esc(tl[2].toLocaleString('en-US'))} bins, ${tl[3] ? 'optimal' : 'open'}<br>the first ${Math.min(6, tl[2])} bins shown`;
+  tip.hidden = false;
+  const W = $('mz').clientWidth, tw = tip.offsetWidth;
+  tip.style.left = Math.min(W - tw, Math.max(0, h.x + 18)) + 'px';
+  tip.style.top = (h.y + 18 + tip.offsetHeight > mc.offsetHeight ? h.y - tip.offsetHeight - 12 : h.y + 18) + 'px';
+}
+mc.addEventListener('pointermove', ev => showTip(tileAt(ev)));
+mc.addEventListener('pointerleave', () => showTip(null));
+mc.addEventListener('click', ev => { const h = tileAt(ev); if (h) location.href = 'solutions/#' + M.tiles[h.k][0]; });
+fetch('assets/home.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+  M = d.mosaic;
+  $('mzload').hidden = true; mc.hidden = false; mh.hidden = false;
+  drawMosaic();
+  const mObs = new ResizeObserver(() => { if (Math.abs($('mz').clientWidth / M.cols - M.t) > .01) drawMosaic(); });
+  mObs.observe($('mz'));
+}).catch(err => { $('mzload').textContent = 'The packings could not be loaded (' + err.message + '). Serve the folder over HTTP.'; });
+}
+</script>
+</body>
+</html>

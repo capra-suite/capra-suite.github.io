@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPRA packings</title>
+<meta name="description" content="Every packing CAPRA found for the benchmark instances of bin packing and of bin packing with conflicts, checked bin by bin.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPRA">
+<meta property="og:title" content="CAPRA packings">
+<meta property="og:description" content="Every packing CAPRA found for the benchmark instances of bin packing and of bin packing with conflicts, checked bin by bin.">
+<meta property="og:url" content="https://capra-suite.github.io/solutions/">
+<meta property="og:image" content="https://capra-suite.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CAPRA written with packed items, and the CAPRA goat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='14' height='5' rx='1.5' fill='%23c65a4c' stroke='%232a1f1a'/%3E%3Crect x='1' y='2' width='6' height='6' rx='1.5' fill='%23dcae4a' stroke='%232a1f1a'/%3E%3Crect x='8' y='4' width='7' height='4' rx='1.5' fill='%236f97bd' stroke='%232a1f1a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/press-start-2p-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../common.css">
+<script src="../common.js"></script>
+<style>
+/* VOICE  a reference tool in the CAPRA site: exact figures, calm, the packing first
+   IDEA   the cabinet's controls and its board: the pickers on the yellow deck, the packing on a riveted board, the
+          count of bins on a CRT
+   PICTURE the packing drawn large, items coloured by size class with the four item colours; ink marks what the pointer asks about
+   LAYOUT the shared navigation, title with the goat on the pavement, pickers, summary, packing, inspector, three cards */
+body{font-size:16px;line-height:1.55}
+.band{padding-block:clamp(22px,3.5vw,44px)}
+/* the pickers: a yellow control deck */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:12px;align-items:end;margin-top:26px;padding:16px 18px 14px;background:var(--yel);color:var(--ink);border:4px solid #000;box-shadow:inset 0 4px 0 #fff6,inset 0 -5px 0 var(--yel2),8px 8px 0 #0006}
+.pick label,.tools label{display:grid;gap:8px;font:10px/1.6 var(--pixel);text-transform:uppercase;color:var(--ink)}
+select{appearance:none;width:100%;min-height:44px;padding:0 38px 0 12px;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23121318' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 13px center;border:3px solid #000;border-radius:0;color:var(--ink);font:600 16px var(--ui);text-overflow:ellipsis;cursor:pointer}
+.nav2{display:flex;gap:8px}
+.nav2 .btn{min-width:46px;justify-content:center;background:var(--cream)}
+.note{grid-column:1/-1;font-size:14px;margin:0}
+.pick :focus-visible,main :focus-visible{outline-color:var(--ink)}
+
+/* the packing: a riveted board of travertine */
+main>.wrap{background:var(--board);color:var(--ink);border:8px solid;border-image:var(--frame) 8 round;box-shadow:var(--plate);padding:clamp(16px,2.6vw,30px)}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 28px;align-items:center;margin-bottom:14px}
+/* the count of bins on a CRT */
+.big{font:clamp(28px,4.2vw,46px)/1 var(--pixel);white-space:nowrap;color:var(--yel);background:var(--crt);padding:16px 16px 14px;border:3px solid #000;box-shadow:0 0 0 4px var(--bezel),0 0 0 7px #000}
+.big small{font:600 13px var(--ui);margin-left:8px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.iname{font:700 24px/1.15 var(--ui);margin:0;overflow-wrap:anywhere}
+.facts p{margin:4px 0 0;color:var(--soft)}
+.chip{display:inline-block;padding:2px 8px;border:2px solid #000;font:9px/2 var(--pixel);text-transform:uppercase;margin-right:8px;background:var(--green);color:var(--ink)}
+.chip.open{background:var(--red)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools select{width:auto;min-width:160px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;font-weight:600;color:var(--soft);min-height:22px;margin-bottom:12px}
+.legend i{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.legend .ramp{width:120px;height:14px;border:1.5px solid var(--ink);display:inline-block;vertical-align:-2px;margin:0 6px}
+.pack{position:relative;min-height:300px}
+.pack canvas{display:block;width:100%;touch-action:manipulation}
+.tip{position:absolute;pointer-events:none;background:var(--cream);color:var(--ink);border:3px solid #000;padding:8px 11px;font-size:14px;line-height:1.45;max-width:270px;box-shadow:5px 5px 0 #000;z-index:2}
+.tip b{font:700 15px var(--ui)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:15px;background:color-mix(in srgb,var(--board) 75%,transparent)}
+.inspect{min-height:66px;margin:18px 0 24px;padding:12px 14px;background:#fffbea;border:3px solid #000;font-size:15px}
+.inspect .hd{margin:0 0 8px}
+.inspect .hd b{font:11px/1.6 var(--pixel);text-transform:uppercase}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.items span{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 4px;background:var(--bin);border:1.5px solid var(--ink);font:600 13px var(--ui);white-space:nowrap}
+.items span i{width:13px;height:13px;border:1.5px solid var(--ink)}
+/* three cards, their titles on olive over hazard stripes */
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.cards article{background:var(--c);border:3px solid #000;box-shadow:5px 5px 0 #000;padding:0 16px 14px}
+.cards h2{margin:0 -16px 12px;padding:10px 16px 18px;font-size:12px;text-shadow:2px 2px 0 #000;background:var(--strip)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:15px}
+dt{color:var(--soft)}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:190px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 12px var(--ui);fill:var(--ink);paint-order:stroke;stroke:var(--c);stroke-width:4px}
+.cap{font-size:14px;margin:8px 0 0}
+.foot{margin-top:clamp(30px,5vw,60px)}
+.err{color:var(--red2);font-weight:600}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards .hist{grid-column:1/-1}.sum{grid-template-columns:auto minmax(0,1fr)}.tools{grid-column:1/-1}}
+@media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}.tools label{flex:1}.tools select{min-width:0;width:100%}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tools{flex-direction:column}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Pages">
+  <a class="brand" href="../">CAPRA</a>
+  <a href="../how/">How it works</a><a href="../paper/">Paper</a><a href="./" aria-current="page">Solutions</a><a href="../games/">Games</a>
+</nav>
+
+<header class="band" style="padding-top:8px">
+  <div class="wrap">
+    <div class="head">
+      <div><h1>Solutions</h1><p>Every packing CAPRA found for the benchmark instances of bin packing and of bin packing with conflicts, checked bin by bin. Pick a family and an instance.</p></div>
+      <span class="goat sprite vt-goat" role="img" aria-label="The CAPRA goat; it looks towards the pointer"></span>
+    </div>
+    <form class="pick" id="pick">
+      <label for="fam">Family<select id="fam"></select></label>
+      <label for="inst">Instance<select id="inst"></select></label>
+      <div class="nav2">
+        <button class="btn" type="button" id="prev" aria-label="Previous instance" title="Previous instance (←)">‹</button>
+        <button class="btn" type="button" id="next" aria-label="Next instance" title="Next instance (→)">›</button>
+        <button class="btn" type="button" id="rnd" title="A random instance of this family">Random</button>
+      </div>
+      <p class="note" id="note"></p>
+    </form>
+  </div>
+</header>
+
+<main class="band" style="padding-top:6px">
+  <div class="wrap">
+    <section class="sum">
+      <div class="big"><span id="bins">–</span><small>bins</small></div>
+      <div class="facts"><p class="iname" id="iname">Loading the instances…</p><p id="status"></p></div>
+      <div class="tools">
+        <label for="order">Bin order<select id="order"><option value="file" selected>As in the solution file</option><option value="big">Largest item first</option><option value="load">Fullest first</option></select></label>
+        <label for="color">Colour<select id="color"><option value="cls">Size class</option><option value="w">Weight</option><option value="deg">Conflicts</option></select></label>
+      </div>
+    </section>
+    <div class="legend" id="legend"></div>
+    <div class="pack" id="pack"><canvas id="cv" aria-label="The packing: one column per bin, its items stacked by weight"></canvas><div class="tip" id="tip" hidden></div><div class="load" id="loading">Loading…</div></div>
+    <section class="inspect" id="inspect" aria-live="polite"><p class="hd">Point at a bin to list its items; click it to keep it here.</p></section>
+    <section class="cards">
+      <article style="--c:#e2988c"><h2>Instance</h2><dl id="dl-inst"></dl></article>
+      <article style="--c:#e6c46e"><h2>Solution</h2><dl id="dl-sol"></dl></article>
+      <article class="hist" style="--c:#a3c0db"><h2>Item weights</h2><div class="fig" id="hist"><svg id="hs" role="img" aria-label="Histogram of the item weights as a share of the capacity"></svg></div><p class="cap" id="hcap"></p></article>
+    </section>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap fw">
+    <canvas class="shellgoat" role="img" aria-label="The goat of the CAPRA shell, as the terminal draws it" width="60" height="48"></canvas>
+    <div>
+    <p>Packings of the reference campaigns of CAPRA: 3600 s per instance on bin packing, 2400 s with conflicts, one thread per run. When this site was built every packing was checked against its instance file: each item in exactly one bin, no bin over its capacity, no two conflicting items in one bin, and as many bins as the run reported.</p>
+    <p>Item numbers are those of the instance files, from 1.</p>
+    <p class="contact"><span>Made by <a href="https://fabiociccarelli.github.io/" target="_blank" rel="noopener">Fabio Ciccarelli</a></span><a href="https://github.com/capra-suite" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = x => x == null ? '–' : Number(x).toLocaleString('en-US');
+const pct = (x, d = 1) => (100 * x).toFixed(d) + ' %';
+const secs = t => t == null ? '–' : t < 10 ? t.toFixed(2) + ' s' : t < 100 ? t.toFixed(1) + ' s' : num(Math.round(t)) + ' s';
+const INK = '#121318', BIN = '#fbf6ec';
+const CLS = [['> C/2', '#c65a4c'], ['C/3 – C/2', '#dcae4a'], ['C/4 – C/3', '#6f97bd'], ['≤ C/4', '#8db07a']];
+const RAMP = [[242, 227, 184], [220, 174, 74], [198, 90, 76], [125, 51, 40]];
+const SRC = {'reduction': 'instance reduction', 'agg-root': 'aggregated root', 'lp-rounding': 'LP rounding', 'greedy': 'greedy start', 'pps': 'perfect-packing search', 'populate-pps': 'perfect-packing search, in the column enumeration', 'dive-pps': 'perfect-packing search, in the dive', 'populate': 'pool ILP of the column enumeration', 'dual-ascent': 'rounding of the dual ascent', 'dive-residual': 'price-and-dive, exact residual', 'dive': 'price-and-dive'};
+
+const fams = [];
+const chunks = new Map();
+const st = {order: 'file', color: 'cls', hBin: -1, hItem: -1, sel: -1};
+let cur = null, token = 0, L = null;
+const cv = $('cv'), tip = $('tip');
+
+function ramp(t) {
+  t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
+  const k = Math.min(RAMP.length - 2, Math.floor(t)), u = t - k, a = RAMP[k], b = RAMP[k + 1];
+  return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * u)).join(',')})`;
+}
+const RAMPCSS = 'linear-gradient(90deg,' + RAMP.map(c => `rgb(${c.join(',')})`).join(',') + ')';
+
+async function getJSON(url, onBytes) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url + ': HTTP ' + res.status);
+  if (!res.body || !onBytes) return res.json();
+  const reader = res.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length; onBytes(got);
+  }
+  const all = new Uint8Array(got);
+  let o = 0;
+  for (const p of parts) { all.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+function chunk(url) {
+  if (!chunks.has(url)) chunks.set(url, getJSON(url, got => { $('loading').textContent = 'Loading ' + (got / 1048576).toFixed(1) + ' MB…'; }).catch(e => { chunks.delete(url); throw e; }));
+  return chunks.get(url);
+}
+
+function fillInstances(f) {
+  const groups = [];
+  f.instances.forEach((e, i) => {
+    if (!groups.length || groups[groups.length - 1][0] !== e[1]) groups.push([e[1], []]);
+    const extra = (f.problem === 'bppc' ? ' · ' + e[7] + ' %' : '') + (e[5] ? '' : ' · open');
+    groups[groups.length - 1][1].push(`<option value="${i}">${esc(e[0])} · ${e[3]} bins${extra}</option>`);
+  });
+  $('inst').innerHTML = groups.map(([g, o]) => g ? `<optgroup label="${esc(g)}">${o.join('')}</optgroup>` : o.join('')).join('');
+  $('note').textContent = f.label + ': ' + (f.note ? f.note + '; ' : '') + f.instances.length + ' instances, ' + f.instances.filter(e => e[5]).length + ' solved to optimality.';
+  $('color').querySelector('[value=deg]').disabled = f.problem !== 'bppc';
+  if (f.problem !== 'bppc' && st.color === 'deg') { st.color = 'cls'; $('color').value = 'cls'; }
+}
+
+function go(f, i) {
+  const h = '#' + f.problem + '-' + f.key + '-' + i;
+  if (location.hash !== h) location.hash = h; else show(f, i);
+}
+function route() {
+  const m = location.hash.slice(1).match(/^(bppc?)-(.+)-(\d+)$/);
+  const f = m && fams.find(x => x.problem === m[1] && x.key === m[2]);
+  if (f && +m[3] < f.instances.length) show(f, +m[3]);
+  else show(fams.find(x => x.key === 'sstriples') || fams[0], 0);
+}
+
+async function show(f, i) {
+  const my = ++token;
+  if (!cur || cur.f !== f) fillInstances(f);
+  $('fam').value = f.problem + '-' + f.key;
+  $('inst').value = String(i);
+  const e = f.instances[i];
+  $('loading').hidden = false; $('loading').textContent = 'Loading…';
+  let rec;
+  try {
+    rec = (await chunk('data/' + f.chunks[e[6]])).find(r => r.name === e[0]);
+    if (!rec) throw new Error('instance ' + e[0] + ' missing from its chunk');
+  } catch (err) {
+    if (my !== token) return;
+    $('loading').innerHTML = '<span class="err">' + esc(err.message) + '</span>';
+    return;
+  }
+  if (my !== token) return;
+  $('loading').hidden = true;
+  cur = prepare(f, i, rec);
+  st.hBin = st.hItem = st.sel = -1;
+  summary(); cards(); layout(); inspect(); hist(); legend();
+}
+
+function prepare(f, i, rec) {
+  const n = rec.w.length, w = rec.w;
+  const sorted = rec.bins.map(b => [...b].sort((x, y) => w[y] - w[x] || x - y));
+  const loads = rec.bins.map(b => b.reduce((s, x) => s + w[x], 0));
+  let nb = null, deg = null;
+  const cf = rec.conf;
+  if (cf && cf.kind === 'interval') {
+    const ord = cf.order, rch = cf.reach, pos = new Int32Array(n), dif = new Int32Array(n + 1);
+    ord.forEach((v, p) => { pos[v] = p; });
+    nb = v => {
+      const p = pos[v], out = [];
+      for (let q = p + 1; q <= p + rch[p]; q++) out.push(ord[q]);
+      for (let q = 0; q < p; q++) if (q + rch[q] >= p) out.push(ord[q]);
+      return out;
+    };
+    for (let q = 0; q < n; q++) if (rch[q] > 0) { dif[q + 1]++; dif[q + rch[q] + 1]--; }
+    deg = new Int32Array(n);
+    let run = 0;
+    for (let p = 0; p < n; p++) { run += dif[p]; deg[ord[p]] = rch[p] + run; }
+  } else if (cf && cf.kind === 'bits') {
+    const raw = atob(cf.b64), bytes = new Uint8Array(raw.length);
+    for (let k = 0; k < raw.length; k++) bytes[k] = raw.charCodeAt(k);
+    const has = (a, b) => { if (a > b) [a, b] = [b, a]; const k = a * n - a * (a + 1) / 2 + (b - a - 1); return (bytes[k >> 3] >> (k & 7)) & 1; };
+    nb = v => { const out = []; for (let u = 0; u < n; u++) if (u !== v && has(v, u)) out.push(u); return out; };
+    deg = new Int32Array(n);
+    for (let a = 0, k = 0; a < n; a++) for (let b = a + 1; b < n; b++, k++) if ((bytes[k >> 3] >> (k & 7)) & 1) { deg[a]++; deg[b]++; }
+  } else if (f.problem === 'bppc') {
+    nb = () => []; deg = new Int32Array(n);
+  }
+  const same = new Map();
+  w.forEach((x, k) => { if (!same.has(x)) same.set(x, []); same.get(x).push(k); });
+  let wmin = Infinity, wmax = 0, sum = 0;
+  for (const x of w) { wmin = Math.min(wmin, x); wmax = Math.max(wmax, x); sum += x; }
+  const maxDeg = deg ? Math.max(1, ...deg) : 1;
+  return {f, i, rec, n, C: rec.C, w, sorted, loads, nb, deg, maxDeg, same, wmin, wmax, sum};
+}
+
+function classOf(r) { return r > 1 / 2 ? 0 : r > 1 / 3 ? 1 : r > 1 / 4 ? 2 : 3; }
+function colourOf(x) {
+  const c = cur;
+  if (st.color === 'deg' && c.deg) return ramp(c.deg[x] / c.maxDeg);
+  if (st.color === 'w') return ramp(c.wmax > c.wmin ? (c.w[x] - c.wmin) / (c.wmax - c.wmin) : .5);
+  return CLS[classOf(c.w[x] / c.C)][1];
+}
+
+function summary() {
+  const c = cur, r = c.rec.run;
+  $('bins').textContent = num(r.ub);
+  $('iname').textContent = c.f.label + ' · ' + c.rec.name;
+  const lb = r.lb == null ? null : Math.ceil(r.lb - 1e-6);
+  $('status').innerHTML = (r.proven
+    ? '<span class="chip">Optimal</span>proved in ' + secs(r.time) + (r.rootClosed ? ', at the root' : ', ' + num(r.nodes) + ' nodes')
+    : '<span class="chip open">Open</span>lower bound ' + num(lb) + ', time limit reached')
+    + ' · ' + num(c.n) + ' items, capacity ' + num(c.C);
+}
+
+function row(k, v) { return '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; }
+function cards() {
+  const c = cur, r = c.rec.run, bppc = c.f.problem === 'bppc';
+  const half = c.w.filter(x => 2 * x > c.C).length;
+  let h = row('Items', num(c.n)) + row('Capacity C', num(c.C)) + row('Distinct weights', num(c.same.size))
+    + row('Lightest, heaviest', num(c.wmin) + ', ' + num(c.wmax)) + row('As a share of C', pct(c.wmin / c.C) + ' – ' + pct(c.wmax / c.C))
+    + row('Total weight / C', (c.sum / c.C).toFixed(2)) + row('Items over C/2', num(half));
+  if (bppc) h += row('Conflicts', num(r.edges)) + row('Density', pct(r.density || 0)) + row('Conflict graph', r.structure === 'interval' ? 'interval graph' : 'no structure recognised');
+  $('dl-inst').innerHTML = h;
+  const full = c.loads.filter(x => x === c.C).length;
+  const atLimit = !r.proven && r.time >= r.tl - 1;
+  $('dl-sol').innerHTML = row('Bins used', num(r.ub)) + row('Status', r.proven ? 'optimal' : 'open')
+    + (r.proven ? '' : row('Lower bound', num(Math.ceil(r.lb - 1e-6))))
+    + row('L1 bound', num(r.l1)) + row('L2 bound', num(r.l2)) + (bppc && r.clique != null ? row('Clique bound', num(r.clique)) : '')
+    + (r.root != null ? row('Root bound', num(Math.ceil(r.root - 1e-6))) : '')
+    + row('Time', atLimit ? 'limit' : secs(r.time)) + row('Search', r.rootClosed ? 'closed at the root' : num(r.nodes) + ' nodes')
+    + row('Packing found by', SRC[r.src] || r.src) + row('Average fill', pct(c.sum / (r.ub * c.C), 2)) + row('Full bins', num(full) + ' of ' + num(r.ub));
+}
+
+function legend() {
+  let h;
+  if (st.color === 'cls') h = CLS.map(([t, v]) => `<span><i style="background:${v}"></i>${esc(t)}</span>`).join('');
+  else {
+    const lo = st.color === 'deg' ? '0' : num(cur.wmin), hi = st.color === 'deg' ? num(cur.maxDeg) + ' conflicts' : num(cur.wmax);
+    h = `<span>${st.color === 'deg' ? 'Conflicts' : 'Weight'} ${esc(lo)}<span class="ramp" style="background:${RAMPCSS}"></span>${esc(hi)}</span>`;
+  }
+  h += `<span><i style="background:${INK}"></i>` + (cur.f.problem === 'bppc' ? 'the items in conflict with the one pointed at' : 'the items of the same weight as the one pointed at') + '</span>';
+  $('legend').innerHTML = h;
+}
+
+/* ---- the packing ---- */
+function layout() {
+  if (!cur) return;
+  const W = cv.parentElement.clientWidth, B = cur.rec.bins.length;
+  const maxH = Math.max(300, Math.min(640, innerHeight * .62));
+  const c = cur, order = c.rec.bins.map((_, k) => k);
+  const top = k => c.w[c.sorted[k][0]];
+  if (st.order === 'big') order.sort((a, b) => top(b) - top(a) || c.loads[b] - c.loads[a]);
+  if (st.order === 'load') order.sort((a, b) => c.loads[b] - c.loads[a] || top(b) - top(a));
+  L = null;
+  for (const bw of [72, 64, 56, 48, 40, 34, 28, 24, 20, 18, 16, 14, 12, 10, 8, 6]) {
+    const g = bw >= 14 ? 5 : 2, rg = 14, per = Math.max(1, Math.floor((W + g) / (bw + g))), rows = Math.ceil(B / per);
+    const h = Math.min(340, (maxH - (rows - 1) * rg) / rows);
+    if (h >= Math.max(84, bw * 2.4) || bw === 6) { L = {bw, g, rg, per, rows, h: Math.max(84, Math.floor(h))}; break; }
+  }
+  L.order = order;
+  const used = Math.min(B, L.per);
+  L.x0 = Math.floor((W - (used * (L.bw + L.g) - L.g)) / 2);
+  L.W = W; L.H = L.rows * L.h + (L.rows - 1) * L.rg + 4;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(L.H * dpr); cv.style.height = L.H + 'px';
+  cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+function slot(s) { return {x: L.x0 + (s % L.per) * (L.bw + L.g), y: 2 + Math.floor(s / L.per) * (L.h + L.rg)}; }
+function jar(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + h - r); ctx.quadraticCurveTo(x, y + h, x + r, y + h);
+  ctx.lineTo(x + w - r, y + h); ctx.quadraticCurveTo(x + w, y + h, x + w, y + h - r); ctx.lineTo(x + w, y);
+}
+function highlight() {
+  if (st.hItem < 0) return null;
+  const v = st.hItem;
+  const set = new Set(cur.nb ? cur.nb(v) : cur.same.get(cur.w[v]).filter(x => x !== v));
+  return set.size ? set : null;
+}
+function draw() {
+  if (!L) return;
+  const ctx = cv.getContext('2d'), c = cur, hl = highlight();
+  ctx.clearRect(0, 0, L.W, L.H);
+  const r = Math.min(6, L.bw / 4), framed = L.bw >= 16;
+  L.order.forEach((b, s) => {
+    const {x, y} = slot(s);
+    ctx.fillStyle = BIN; ctx.fillRect(x, y, L.bw, L.h);
+    let yy = y + L.h - (framed ? 2 : 0);
+    const inner = framed ? 3 : 0, span = L.h - (framed ? 3 : 0);
+    for (const it of c.sorted[b]) {
+      const ih = c.w[it] / c.C * span, top = yy - ih, on = it === st.hItem || (hl && hl.has(it));
+      ctx.globalAlpha = hl && !on ? .3 : 1;
+      ctx.fillStyle = on ? INK : colourOf(it);
+      const gap = ih >= 4 ? 1 : 0;
+      ctx.fillRect(x + inner, top + gap, L.bw - 2 * inner, ih - gap);
+      if (framed && ih >= 7) { ctx.lineWidth = 1.2; ctx.strokeStyle = INK; ctx.strokeRect(x + inner + .6, top + gap + .6, L.bw - 2 * inner - 1.2, ih - gap - 1.2); }
+      yy = top;
+    }
+    ctx.globalAlpha = 1;
+    const mark = b === st.sel || b === st.hBin;
+    if (!mark && !framed) return;
+    jar(ctx, x + .75, y, L.bw - 1.5, L.h - .75, r);
+    ctx.lineWidth = b === st.sel ? 3.5 : mark ? 3 : 2; ctx.strokeStyle = b === st.sel ? '#c65a4c' : INK; ctx.stroke();
+  });
+}
+function hit(px, py) {
+  const s = Math.floor((px - L.x0) / (L.bw + L.g)), rw = Math.floor((py - 2) / (L.h + L.rg));
+  if (s < 0 || s >= L.per || rw < 0) return null;
+  const k = rw * L.per + s;
+  if (k >= L.order.length) return null;
+  const {x, y} = slot(k);
+  if (px > x + L.bw || py < y || py > y + L.h) return null;
+  const b = L.order[k], framed = L.bw >= 16, span = L.h - (framed ? 3 : 0);
+  let yy = y + L.h - (framed ? 2 : 0);
+  for (const it of cur.sorted[b]) { const top = yy - cur.w[it] / cur.C * span; if (py >= top) return {b, k, it}; yy = top; }
+  return {b, k, it: -1};
+}
+function pointer(ev) {
+  if (!L) return;
+  const box = cv.getBoundingClientRect(), px = ev.clientX - box.left, py = ev.clientY - box.top;
+  const h = hit(px, py);
+  const b = h ? h.b : -1, it = h ? h.it : -1;
+  if (b !== st.hBin || it !== st.hItem) { st.hBin = b; st.hItem = it; draw(); if (st.sel < 0) inspect(); }
+  if (!h) { tip.hidden = true; return; }
+  const c = cur, load = c.loads[b];
+  let t = it >= 0 ? `<b>Item ${it + 1}</b><br>weight ${num(c.w[it])} · ${pct(c.w[it] / c.C)} of C` : `<b>Bin ${h.k + 1}</b> of ${num(L.order.length)}`;
+  t += `<br>${it >= 0 ? 'bin ' + (h.k + 1) + ' · ' : ''}load ${num(load)} of ${num(c.C)}${load < c.C ? ', ' + num(c.C - load) + ' free' : ', full'}`;
+  if (it >= 0 && c.nb) t += `<br>in conflict with ${num(c.deg[it])} items, all in other bins`;
+  else if (it >= 0) { const m = c.same.get(c.w[it]).length - 1; t += m ? `<br>${num(m)} more items of this weight` : '<br>the only item of this weight'; }
+  tip.innerHTML = t; tip.hidden = false;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let lx = px + 16, ly = py + 16;
+  if (lx + tw > L.W) lx = px - tw - 12;
+  if (ly + th > L.H) ly = Math.max(0, py - th - 12);
+  tip.style.left = Math.max(0, lx) + 'px'; tip.style.top = ly + 'px';
+}
+cv.addEventListener('pointermove', pointer);
+cv.addEventListener('pointerleave', () => { tip.hidden = true; st.hBin = st.hItem = -1; draw(); if (st.sel < 0) inspect(); });
+cv.addEventListener('click', ev => { pointer(ev); st.sel = st.hBin === st.sel ? -1 : st.hBin; draw(); inspect(); });
+
+function inspect() {
+  const b = st.sel >= 0 ? st.sel : st.hBin, box = $('inspect');
+  if (!cur || !L || b < 0) { box.innerHTML = '<p class="hd">Point at a bin to list its items; click it to keep it here.</p>'; return; }
+  const c = cur, items = c.sorted[b], k = L.order.indexOf(b), load = c.loads[b];
+  const chips = items.slice(0, 80).map(x => `<span><i style="background:${colourOf(x)}"></i>#${x + 1} · ${num(c.w[x])}</span>`).join('') + (items.length > 80 ? `<span>${items.length - 80} more</span>` : '');
+  box.innerHTML = `<p class="hd"><b>Bin ${k + 1}</b> of ${num(L.order.length)}${st.sel >= 0 ? ' (kept; click it again to release)' : ''} · ${items.length} items · load ${num(load)} of ${num(c.C)} (${pct(load / c.C)})${load < c.C ? ' · ' + num(c.C - load) + ' free' : ''}</p><div class="items">${chips}</div>`;
+}
+
+/* ---- the histogram, in the colours of the packing ---- */
+const hs = $('hs');
+function hist() {
+  if (!cur) return;
+  const W = hs.clientWidth, H = hs.clientHeight, c = cur, NB = W < 420 ? 25 : 50;
+  const cnt = new Array(NB).fill(0);
+  for (const x of c.w) cnt[Math.min(NB - 1, Math.floor(x / c.C * NB))]++;
+  const top = Math.max(...cnt), m = {l: 4, r: 4, t: 24, b: 22}, bw = (W - m.l - m.r) / NB;
+  const y = v => H - m.b - v / top * (H - m.t - m.b);
+  const fill = k => st.color === 'w' ? ramp((k + .5) / NB) : CLS[classOf((k + .5) / NB)][1];
+  let s = cnt.map((v, k) => v ? `<rect x="${(m.l + k * bw + .5).toFixed(1)}" y="${y(v).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${(H - m.b - y(v)).toFixed(1)}" rx="1.5" fill="${fill(k)}" stroke="${INK}" stroke-width="${bw > 6 ? 1.2 : 0}"/>` : '').join('');
+  for (const [f, t] of [[1 / 4, 'C/4'], [1 / 3, 'C/3'], [1 / 2, 'C/2']]) {
+    const x = m.l + f * (W - m.l - m.r);
+    s += `<line x1="${x}" x2="${x}" y1="${m.t - 6}" y2="${H - m.b}" stroke="${INK}" stroke-dasharray="3 3"/><text x="${x}" y="${m.t - 10}" text-anchor="middle">${t}</text>`;
+  }
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="${INK}" stroke-width="2"/><text x="${m.l}" y="${H - 4}">0</text><text x="${W - m.r}" y="${H - 4}" text-anchor="end">C</text>`;
+  s += `<text x="${W - m.r}" y="${m.t - 10}" text-anchor="end">peak ${num(top)}</text>`;
+  hs.innerHTML = s;
+  $('hcap').textContent = 'Items by weight as a share of the capacity, in steps of ' + (100 / NB) + ' %; the dashed lines mark C/4, C/3 and C/2.';
+}
+
+/* ---- controls ---- */
+$('fam').addEventListener('change', () => { const f = fams.find(x => x.problem + '-' + x.key === $('fam').value); if (f) go(f, 0); });
+$('inst').addEventListener('change', () => go(cur.f, +$('inst').value));
+const step = d => { if (cur) go(cur.f, (cur.i + d + cur.f.instances.length) % cur.f.instances.length); };
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+$('rnd').addEventListener('click', () => { if (cur) go(cur.f, Math.floor(Math.random() * cur.f.instances.length)); });
+$('order').addEventListener('change', () => { st.order = $('order').value; st.sel = -1; layout(); inspect(); });
+$('color').addEventListener('change', () => { st.color = $('color').value; draw(); legend(); inspect(); hist(); });
+$('pick').addEventListener('submit', ev => ev.preventDefault());
+document.addEventListener('keydown', ev => {
+  if (ev.target.closest && ev.target.closest('select,input,textarea')) return;
+  if (ev.key === 'ArrowLeft') step(-1);
+  if (ev.key === 'ArrowRight') step(1);
+});
+let lastW = 0;
+const ro = new ResizeObserver(() => { const W = cv.parentElement.clientWidth; if (W !== lastW) { lastW = W; layout(); } hist(); });
+ro.observe(cv.parentElement); ro.observe(hs);
+
+async function boot() {
+  let index;
+  try { index = await getJSON('data/index.json'); }
+  catch (err) {
+    $('iname').innerHTML = '<span class="err">The data could not be loaded.</span>';
+    $('status').textContent = 'Serve the site over HTTP (python3 -m http.server) rather than opening the file directly. ' + err.message;
+    $('loading').hidden = true;
+    return;
+  }
+  for (const p of index.problems) for (const f of p.families) fams.push(Object.assign({problem: p.key, plabel: p.label}, f));
+  const plabel = {bpp: 'Bin packing', bppc: 'With conflicts'};
+  $('fam').innerHTML = index.problems.map(p => `<optgroup label="${esc(plabel[p.key] || p.label)}">` + p.families.map(f => `<option value="${esc(p.key + '-' + f.key)}">${esc(f.label)} (${f.instances.length})</option>`).join('') + '</optgroup>').join('');
+  addEventListener('hashchange', route);
+  route();
+}
+boot();
+}
+</script>
+</body>
+</html>

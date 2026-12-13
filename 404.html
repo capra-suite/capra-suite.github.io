@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GitHub Pages serves this page at any address it does not have, at any depth: every link below is relative
+     to the root of the site, where the site lives. -->
+<base href="/">
+<link rel="preload" href="fonts/press-start-2p-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<title>Page not found · CAPRA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='14' height='5' rx='1.5' fill='%23c65a4c' stroke='%232a1f1a'/%3E%3Crect x='1' y='2' width='6' height='6' rx='1.5' fill='%23dcae4a' stroke='%232a1f1a'/%3E%3Crect x='8' y='4' width='7' height='4' rx='1.5' fill='%236f97bd' stroke='%232a1f1a'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav class="nav" aria-label="Pages">
+  <a class="brand" href="./">CAPRA</a>
+  <a href="how/">How it works</a><a href="paper/">Paper</a><a href="solutions/">Solutions</a><a href="games/">Games</a>
+</nav>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div><h1>Game over</h1><p>Error 404: there is no page at this address.</p></div>
+      <span class="goat sprite vt-goat" role="img" aria-label="The CAPRA goat; it looks towards the pointer"></span>
+    </div>
+    <div class="acts"><a class="btn" href="./">Back to the home page</a><a class="btn" href="solutions/">Browse the solutions</a></div>
+  </div>
+</header>
+
+<footer class="band foot">
+  <div class="wrap fw">
+    <canvas class="shellgoat" role="img" aria-label="The goat of the CAPRA shell, as the terminal draws it" width="60" height="48"></canvas>
+    <div>
+      <p><b>CAPRA</b> · Cutting And Packing Rapid Algorithms</p>
+      <p class="contact"><span>Made by <a href="https://fabiociccarelli.github.io/" target="_blank" rel="noopener">Fabio Ciccarelli</a></span><a href="https://github.com/capra-suite" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* the goat of the title stumbles once, then stands and follows the pointer as on every page */
+addEventListener('DOMContentLoaded', () => { if (CAPRA.title) CAPRA.title.play('failed'); });
+</script>
+</body>
+</html>
