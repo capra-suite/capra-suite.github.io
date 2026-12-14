@@ -84,9 +84,31 @@ addEventListener('pagereveal', ev => {
   } catch (err) { /* the plain transition */ }
 });
 
+/* ---- the theme: the system's until the visitor picks the other one; the pick is kept while it differs from the
+   system's, so that picking the system's theme again follows the system again.  The head of every page sets it
+   before the first paint. ---- */
+const THEME = 'capra-theme', SYSTEM = matchMedia('(prefers-color-scheme: light)');
+const system = () => SYSTEM.matches ? 'light' : 'dark';
+const theme = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  const b = document.querySelector('.nav .theme');
+  if (b) { const other = t === 'light' ? 'dark' : 'light'; b.title = `Switch to the ${other} theme`; b.setAttribute('aria-label', b.title); }
+}
+function picked() { try { return localStorage.getItem(THEME); } catch (err) { return null; } }
+SYSTEM.addEventListener('change', () => { if (!picked()) setTheme(system()); });
+addEventListener('storage', ev => { if (ev.key === THEME) setTheme(ev.newValue || system()); });
+
 document.addEventListener('DOMContentLoaded', () => {
   const head = document.querySelector('.goat.vt-goat');
   if (head) window.CAPRA.title = gaze(head);
+  setTheme(theme());
+  const sw = document.querySelector('.nav .theme');
+  if (sw) sw.addEventListener('click', () => {
+    const t = theme() === 'light' ? 'dark' : 'light';
+    setTheme(t);
+    try { if (t === system()) localStorage.removeItem(THEME); else localStorage.setItem(THEME, t); } catch (err) { /* kept for this page only */ }
+  });
 });
 
 window.CAPRA = {ROOT, calm, $, esc, sprite, gaze, loadGoats, COL: ['#c65a4c', '#dcae4a', '#6f97bd', '#8db07a', '#d59bb0'], INK: '#121318'};

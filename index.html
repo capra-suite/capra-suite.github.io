@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* the theme before the first paint: the visitor's pick, else the system's */(function(){var t;try{t=localStorage.getItem('capra-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
 <title>CAPRA</title>
 <meta name="description" content="CAPRA, a suite of exact algorithms for variants of the bin packing problem. This site presents the first two: bin packing and bin packing with conflicts.">
 <meta name="theme-color" content="#000000">
@@ -82,6 +83,7 @@
 <nav class="nav" aria-label="Pages">
   <a class="brand" href="./" aria-current="page">CAPRA</a>
   <a href="how/">How it works</a><a href="paper/">Paper</a><a href="solutions/">Solutions</a><a href="games/">Games</a>
+  <button class="theme" type="button" aria-label="Switch to the light theme" title="Switch to the light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><g class="sun"><rect x="7" y="1" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="11" y="3" width="2" height="1"/><rect x="3" y="4" width="2" height="1"/><rect x="7" y="4" width="2" height="1"/><rect x="11" y="4" width="2" height="1"/><rect x="5" y="5" width="6" height="1"/><rect x="5" y="6" width="6" height="1"/><rect x="1" y="7" width="2" height="1"/><rect x="4" y="7" width="8" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="1" y="8" width="2" height="1"/><rect x="4" y="8" width="8" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="5" y="9" width="6" height="1"/><rect x="5" y="10" width="6" height="1"/><rect x="3" y="11" width="2" height="1"/><rect x="7" y="11" width="2" height="1"/><rect x="11" y="11" width="2" height="1"/><rect x="3" y="12" width="2" height="1"/><rect x="11" y="12" width="2" height="1"/><rect x="7" y="13" width="2" height="1"/><rect x="7" y="14" width="2" height="1"/></g><g class="moon"><rect x="5" y="2" width="1" height="1"/><rect x="3" y="3" width="3" height="1"/><rect x="2" y="4" width="4" height="1"/><rect x="2" y="5" width="4" height="1"/><rect x="1" y="6" width="5" height="1"/><rect x="1" y="7" width="5" height="1"/><rect x="1" y="8" width="6" height="1"/><rect x="1" y="9" width="7" height="1"/><rect x="1" y="10" width="13" height="1"/><rect x="2" y="11" width="11" height="1"/><rect x="2" y="12" width="11" height="1"/><rect x="3" y="13" width="9" height="1"/><rect x="5" y="14" width="5" height="1"/></g></svg></button>
 </nav>
 
 <header class="band hero">
@@ -97,10 +99,10 @@
         <div class="acts"><a class="btn" href="solutions/">Browse the solutions</a><a class="btn" href="games/">Try the games</a></div>
       </div>
       <div class="stats" id="stats">
-        <div class="stat" style="--c:var(--red)"><b>6,342</b><span>of 6,345 · bin packing</span></div>
-        <div class="stat" style="--c:var(--yellow)"><b>2,992</b><span>of 3,060 · with conflicts</span></div>
-        <div class="stat soon" style="--c:var(--blue)"><div class="ph" aria-hidden="true"><b>0,000</b><span>of 0,000 · ········</span></div><em><span>Coming soon</span></em></div>
-        <div class="stat soon" style="--c:var(--green)"><div class="ph" aria-hidden="true"><b>0,000</b><span>of 0,000 · ········</span></div><em><span>Coming soon</span></em></div>
+        <div class="stat night" style="--c:var(--red)"><b>6,342</b><span>of 6,345 · bin packing</span></div>
+        <div class="stat night" style="--c:var(--yellow)"><b>2,992</b><span>of 3,060 · with conflicts</span></div>
+        <div class="stat night soon" style="--c:var(--blue)"><div class="ph" aria-hidden="true"><b>0,000</b><span>of 0,000 · ········</span></div><em><span>Coming soon</span></em></div>
+        <div class="stat night soon" style="--c:var(--green)"><div class="ph" aria-hidden="true"><b>0,000</b><span>of 0,000 · ········</span></div><em><span>Coming soon</span></em></div>
         <p class="note">Benchmark instances solved to proven optimality, one thread per run, with a limit of 3600 s per instance on bin packing and 2400 s with conflicts. More variants will be released soon.</p>
       </div>
     </div>

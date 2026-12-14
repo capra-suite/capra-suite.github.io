@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* the theme before the first paint: the visitor's pick, else the system's */(function(){var t;try{t=localStorage.getItem('capra-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
 <title>CAPRA packings</title>
 <meta name="description" content="Every packing CAPRA found for the benchmark instances of bin packing and of bin packing with conflicts, checked bin by bin.">
 <meta name="theme-color" content="#000000">
@@ -67,7 +68,7 @@ main>.wrap{background:var(--board);color:var(--ink);border:8px solid;border-imag
 /* three cards, their titles on olive over hazard stripes */
 .cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px}
 .cards article{background:var(--c);border:3px solid #000;box-shadow:5px 5px 0 #000;padding:0 16px 14px}
-.cards h2{margin:0 -16px 12px;padding:10px 16px 18px;font-size:12px;text-shadow:2px 2px 0 #000;background:var(--strip)}
+.cards h2{margin:0 -16px 12px;padding:10px 16px 18px;font-size:12px;color:var(--yel);text-shadow:2px 2px 0 #000;background:var(--strip)}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:15px}
 dt{color:var(--soft)}
 dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
@@ -86,6 +87,7 @@ dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 <nav class="nav" aria-label="Pages">
   <a class="brand" href="../">CAPRA</a>
   <a href="../how/">How it works</a><a href="../paper/">Paper</a><a href="./" aria-current="page">Solutions</a><a href="../games/">Games</a>
+  <button class="theme" type="button" aria-label="Switch to the light theme" title="Switch to the light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><g class="sun"><rect x="7" y="1" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="11" y="3" width="2" height="1"/><rect x="3" y="4" width="2" height="1"/><rect x="7" y="4" width="2" height="1"/><rect x="11" y="4" width="2" height="1"/><rect x="5" y="5" width="6" height="1"/><rect x="5" y="6" width="6" height="1"/><rect x="1" y="7" width="2" height="1"/><rect x="4" y="7" width="8" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="1" y="8" width="2" height="1"/><rect x="4" y="8" width="8" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="5" y="9" width="6" height="1"/><rect x="5" y="10" width="6" height="1"/><rect x="3" y="11" width="2" height="1"/><rect x="7" y="11" width="2" height="1"/><rect x="11" y="11" width="2" height="1"/><rect x="3" y="12" width="2" height="1"/><rect x="11" y="12" width="2" height="1"/><rect x="7" y="13" width="2" height="1"/><rect x="7" y="14" width="2" height="1"/></g><g class="moon"><rect x="5" y="2" width="1" height="1"/><rect x="3" y="3" width="3" height="1"/><rect x="2" y="4" width="4" height="1"/><rect x="2" y="5" width="4" height="1"/><rect x="1" y="6" width="5" height="1"/><rect x="1" y="7" width="5" height="1"/><rect x="1" y="8" width="6" height="1"/><rect x="1" y="9" width="7" height="1"/><rect x="1" y="10" width="13" height="1"/><rect x="2" y="11" width="11" height="1"/><rect x="2" y="12" width="11" height="1"/><rect x="3" y="13" width="9" height="1"/><rect x="5" y="14" width="5" height="1"/></g></svg></button>
 </nav>
 
 <header class="band" style="padding-top:8px">
@@ -110,7 +112,7 @@ dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 <main class="band" style="padding-top:6px">
   <div class="wrap">
     <section class="sum">
-      <div class="big"><span id="bins">–</span><small>bins</small></div>
+      <div class="big night"><span id="bins">–</span><small>bins</small></div>
       <div class="facts"><p class="iname" id="iname">Loading the instances…</p><p id="status"></p></div>
       <div class="tools">
         <label for="order">Bin order<select id="order"><option value="file" selected>As in the solution file</option><option value="big">Largest item first</option><option value="load">Fullest first</option></select></label>
