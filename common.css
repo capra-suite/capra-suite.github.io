@@ -1,7 +1,7 @@
 /* What every page of the CAPRA site shares.
    VOICE  a research project shown plainly, with the swagger of an arcade cabinet: what it is, what it solved, where
           the packings are
-   IDEA   a cabinet: a marquee with bulbs on top, pixel titles, the goat on a pavement of sampietrini; riveted steel
+   IDEA   a cabinet: a marquee on top, pixel titles, the goat on a pavement of sampietrini; riveted steel
           boards for reading, a yellow control deck for what one sets, CRT screens for what moves
    COLOUR a charcoal cabinet with a faint dot grid, the marquee black, titles yellow with a red and a black drop,
           steel and travertine; the five muted colours of the goat's items.  By day (the light theme) the cabinet is
@@ -10,7 +10,7 @@
    TYPE   Press Start 2P for titles, menus and labels; Chakra Petch for reading and for figures; IBM Plex Mono in the
           terminal of go-goat.  All three are served from fonts/, under the SIL Open Font License (the licences are there)
    LAYOUT bands that run full width, content up to 1180px; every band stacks to one column under 640px
-   MOTION the bulbs; between pages the navigation and the goat stay, the page slides in the direction of the menu */
+   MOTION between pages the navigation and the goat stay, the page slides in the direction of the menu */
 @font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(fonts/press-start-2p-400.woff2) format("woff2")}
 @font-face{font-family:"Chakra Petch";font-weight:400;font-display:swap;src:url(fonts/chakra-petch-400.woff2) format("woff2")}
 @font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url(fonts/chakra-petch-500.woff2) format("woff2")}
@@ -24,11 +24,9 @@
   --pixel:"Press Start 2P",ui-monospace,monospace;--ui:"Chakra Petch",system-ui,sans-serif;
   /* what changes with the theme: the dots of the cabinet, the titles and their drops, the focus ring */
   --dots:#ffffff10;--hd:var(--yel);--hd-sh:3px 3px 0 var(--red2),6px 6px 0 #000;--hd1-sh:4px 4px 0 var(--red2),8px 8px 0 #000;--focus:var(--yel);
-  /* a riveted steel frame (a border image, 8px), the pavement under the goat, two frames of the bulbs */
+  /* a riveted steel frame (a border image, 8px), the pavement under the goat */
   --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%239aa1a8'/%3E%3Crect width='48' height='2' fill='%23c4cad0'/%3E%3Crect width='2' height='48' fill='%23c4cad0'/%3E%3Crect y='46' width='48' height='2' fill='%235b6168'/%3E%3Crect x='46' width='2' height='48' fill='%235b6168'/%3E%3Crect x='7' y='7' width='34' height='34' fill='none' stroke='%235b6168' stroke-width='2'/%3E%3Ccircle cx='4' cy='4' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='3.5' cy='3.5' r='.8' fill='%23e3e6ea'/%3E%3Ccircle cx='24' cy='4' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='23.5' cy='3.5' r='.8' fill='%23e3e6ea'/%3E%3Ccircle cx='44' cy='4' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='43.5' cy='3.5' r='.8' fill='%23e3e6ea'/%3E%3Ccircle cx='4' cy='24' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='3.5' cy='23.5' r='.8' fill='%23e3e6ea'/%3E%3Ccircle cx='44' cy='24' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='43.5' cy='23.5' r='.8' fill='%23e3e6ea'/%3E%3Ccircle cx='4' cy='44' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='3.5' cy='43.5' r='.8' fill='%23e3e6ea'/%3E%3Ccircle cx='24' cy='44' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='23.5' cy='43.5' r='.8' fill='%23e3e6ea'/%3E%3Ccircle cx='44' cy='44' r='1.9' fill='%235b6168'/%3E%3Ccircle cx='43.5' cy='43.5' r='.8' fill='%23e3e6ea'/%3E%3C/svg%3E");
   --ground:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Crect width='32' height='14' fill='%23121318'/%3E%3Crect x='1' y='2' width='14' height='5' fill='%239aa1a8'/%3E%3Crect x='17' y='2' width='14' height='5' fill='%239aa1a8'/%3E%3Crect x='1' y='2' width='14' height='1' fill='%23c4cad0'/%3E%3Crect x='17' y='2' width='14' height='1' fill='%23c4cad0'/%3E%3Crect y='8' width='7' height='5' fill='%237d848b'/%3E%3Crect x='9' y='8' width='14' height='5' fill='%237d848b'/%3E%3Crect x='25' y='8' width='7' height='5' fill='%237d848b'/%3E%3C/svg%3E");
-  --bulbs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Crect width='18' height='14' fill='%23000'/%3E%3Ccircle cx='9' cy='7' r='4.2' fill='%236b5300'/%3E%3Ccircle cx='9' cy='7' r='3.5' fill='%23ffcf33'/%3E%3C/svg%3E");
-  --bulbs2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Crect width='18' height='14' fill='%23000'/%3E%3Ccircle cx='0' cy='7' r='4.2' fill='%236b5300'/%3E%3Ccircle cx='0' cy='7' r='3.5' fill='%23ffcf33'/%3E%3Ccircle cx='18' cy='7' r='4.2' fill='%236b5300'/%3E%3Ccircle cx='18' cy='7' r='3.5' fill='%23ffcf33'/%3E%3C/svg%3E");
   /* the shadow of a board, and the title strip of a board: olive over hazard stripes */
   --plate:0 0 0 3px #000,8px 8px 0 3px #0006;
   --strip:linear-gradient(var(--olive),var(--olive)) top/100% calc(100% - 8px) no-repeat,repeating-linear-gradient(-45deg,var(--yel) 0 6px,var(--ink) 6px 12px)}
@@ -63,13 +61,8 @@ button{font:inherit;cursor:pointer}
 /* the goat: 8 x 11 cells, nine animations, then sixteen gaze directions */
 .sprite{display:block;flex:none;background:url(assets/goat.webp) 0 0/800% 1100% no-repeat;aspect-ratio:192/208}
 
-/* the bulbs: a strip of 18px tiles, as a border image so that it may run past the page's edges without widening
-   the page; the lit bulbs move half a tile */
-@keyframes chase{0%,49.9%{border-image-source:var(--bulbs)}50%,100%{border-image-source:var(--bulbs2)}}
-
-/* navigation: the marquee, black from edge to edge, with a row of bulbs under it */
+/* navigation: the marquee, black from edge to edge */
 .nav{position:relative;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:18px max(5vw,16px);width:100%;max-width:calc(1180px + 10vw);margin:0 auto 14px;border-image:conic-gradient(#000 0 0) fill 0/0/0 100vmax;view-transition-name:nav}
-.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;border-style:solid;border-width:0 0 14px;border-image:var(--bulbs) 0 0 14/0 0 14px/0 100vmax repeat;animation:chase 1.4s infinite}
 .nav a{font:11px/1.6 var(--pixel);text-transform:uppercase;text-decoration:none;color:var(--text);padding:8px 0}
 .nav a:hover{color:var(--yel)}
 .nav a[aria-current=page]{color:var(--yel);box-shadow:inset 0 -3px 0 var(--yel)}
@@ -89,9 +82,8 @@ button{font:inherit;cursor:pointer}
 .top{padding-top:8px;padding-bottom:clamp(28px,4vw,48px)}
 .goat.vt-goat{view-transition-name:goat}
 
-/* footer: the back of the cabinet, bulbs on top, a few lines of text */
-.foot{position:relative;margin-top:auto;background:var(--crt);color:var(--text);border-top:14px solid transparent}
-.foot::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;border-style:solid;border-width:0 0 14px;border-image:var(--bulbs) 0 0 14/0 0 14px repeat;animation:chase 1.4s infinite}
+/* footer: the back of the cabinet, a few lines of text */
+.foot{position:relative;margin-top:auto;background:var(--crt);color:var(--text)}
 .band.foot{padding-block:clamp(22px,3vw,30px)}  /* over the bands of any page */
 .foot p{font-size:15px;margin:0 0 6px;max-width:100ch}
 .foot b{font:12px var(--pixel);color:var(--yel)}
@@ -102,7 +94,7 @@ button{font:inherit;cursor:pointer}
 /* small titles keep their drops close, or by day the red one reads as a second line */
 @media(max-width:640px){:root[data-theme=light]{--hd-sh:2px 2px 0 var(--yel),4px 4px 0 var(--red2);--hd1-sh:2px 2px 0 var(--yel),4px 4px 0 var(--red2)}}
 @media(max-width:480px){.nav{gap:0 14px;padding-bottom:6px}.nav .brand{flex-basis:calc(100% - 50px);font-size:18px}.nav a:not(.brand){font-size:8px;order:2}.nav .theme{width:32px;height:32px}}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}.nav::after,.foot::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
 
 /* transitions between pages: the navigation and the goat stay, the page slides in the direction of the menu */
 @view-transition{navigation:auto}
